@@ -1,18 +1,128 @@
+import { About } from "@/components/About";
+import { CaseStudies } from "@/components/CaseStudies";
+import { CuratedMedia } from "@/components/CuratedMedia";
+import { Header } from "@/components/Header";
+import { Hero } from "@/components/Hero";
+import { InquiryForm } from "@/components/InquiryForm";
+import { ODLogo } from "@/components/ODLogo";
+import { ProofBar } from "@/components/ProofBar";
+import { site } from "@/content/site";
+
+function SocialIcon({ id }: { id: (typeof site.socials)[number]["id"] }) {
+  switch (id) {
+    case "x":
+      return (
+        <svg viewBox="0 0 24 24" className="size-4 fill-current" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        </svg>
+      );
+    case "instagram":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          className="size-4"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          aria-hidden="true"
+        >
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "linkedin":
+      return (
+        <svg viewBox="0 0 24 24" className="size-4 fill-current" aria-hidden="true">
+          <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.21 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+        </svg>
+      );
+    case "youtube":
+      return (
+        <svg viewBox="0 0 24 24" className="size-4 fill-current" aria-hidden="true">
+          <path d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.42A2.5 2.5 0 0 0 2.42 7.19C2 8.77 2 12 2 12s0 3.23.42 4.81a2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77C22 15.23 22 12 22 12s0-3.23-.42-4.81ZM10 15V9l5.2 3-5.2 3Z" />
+        </svg>
+      );
+  }
+}
+
 export default function Home() {
   return (
-    <main className="flex flex-1 items-center justify-center px-5 py-16">
-      <div className="w-full max-w-xl space-y-4">
-        <p className="text-xs font-medium uppercase tracking-widest text-neutral-500">
-          Phase 1 — Skeleton
-        </p>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Ogunsomi Mayowa
-        </h1>
-        <p className="text-base leading-relaxed text-neutral-600 dark:text-neutral-400">
-          Placeholder home page running locally. Full credibility sections,
-          curated media, and conversion flows will be built in the next phases.
-        </p>
-      </div>
-    </main>
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <ProofBar />
+        <About />
+        <CaseStudies />
+        <CuratedMedia />
+        <InquiryForm />
+      </main>
+      <footer className="border-t border-line bg-ink">
+        <div className="mx-auto max-w-6xl px-5 py-10 sm:px-6 sm:py-12">
+          <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-start">
+            <a
+              href="#top"
+              aria-label={`${site.name} — back to top`}
+              className="inline-flex w-fit items-center text-gold"
+            >
+              <ODLogo className="size-14 shrink-0 sm:size-16" />
+            </a>
+
+            <div className="flex flex-col items-start gap-2.5 sm:items-end">
+              <p className="inline-flex items-center gap-2 text-xs font-medium text-paper/85">
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#34d399] ring-2 ring-[#34d399]/30"
+                />
+                Let&apos;s talk!
+              </p>
+              <a
+                href="#contact"
+                className="text-base font-semibold text-paper transition-colors hover:text-gold-soft sm:text-lg"
+              >
+                {site.contactEmail}
+              </a>
+              <ul
+                className="mt-1.5 flex items-center gap-2"
+                aria-label="Social links"
+              >
+                {site.socials.map((s) => (
+                  <li key={s.id}>
+                    <a
+                      href={s.href}
+                      aria-label={s.label}
+                      className="inline-flex size-8 items-center justify-center rounded-md text-paper/85 transition-colors hover:text-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                    >
+                      <SocialIcon id={s.id} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-line pt-8 text-xs text-muted sm:flex-row sm:items-center">
+            <span>
+              © {site.copyrightYear} {site.name}
+            </span>
+            <div className="flex items-center gap-6">
+              <a
+                href="#contact"
+                className="transition-colors hover:text-paper"
+              >
+                Privacy Policy
+              </a>
+              <a
+                href="#contact"
+                className="transition-colors hover:text-paper"
+              >
+                Terms of Service
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </>
   );
 }
