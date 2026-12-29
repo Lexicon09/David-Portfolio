@@ -1,23 +1,26 @@
 /**
  * All site copy and content lives here.
- * Phase 5: swap placeholder metrics, logos, case studies, video URLs, and contact links with final assets.
  */
 
 export const site = {
   name: "Ogunsami David",
-  role: "Sales & Investment",
-  heroRoles: ["Sales", "Investor", "Trader", "Author"],
+  role: "Sales Operator · Business Growth Strategist · Investment Facilitator",
+  heroRoles: [
+    "Sales Operator",
+    "Business Growth Strategist",
+    "Investment Facilitator",
+  ],
   heroVideo: {
     src: "/videos/hero-bg.webm" as string | null,
   },
   salinLine: "Founder of SALIN",
-  headline: "I help founders sell better and raise smarter.",
+  headline:
+    "Helping businesses build predictable revenue, and connecting Web3 founders with capital built on trust.",
   subhead:
-    "Sales strategy and early-stage investment for startup founders and the investors who back them.",
+    "Helping businesses build predictable revenue, and connecting Web3 founders with capital built on trust.",
   ctas: {
-    // Phase 4: bookCall.href becomes the Calendly URL.
     bookCall: { label: "Book a Call", href: "#contact" },
-    inquiry: { label: "Send an Inquiry", href: "#contact" },
+    caseStudies: { label: "View Case Studies", href: "#work" },
   },
   navLinks: [
     { label: "About", href: "#about" },
@@ -26,72 +29,232 @@ export const site = {
     { label: "Contact", href: "#contact" },
   ],
   socials: [
-    // Phase 5: replace "#contact" with real social profile URLs.
-    { id: "x", label: "X (Twitter)", href: "#contact" },
-    { id: "instagram", label: "Instagram", href: "#contact" },
-    { id: "linkedin", label: "LinkedIn", href: "#contact" },
-    { id: "youtube", label: "YouTube", href: "#contact" },
+    {
+      id: "linkedin",
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/david-ogunsami-51a682408?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    },
+    {
+      id: "x",
+      label: "X (Twitter)",
+      href: "https://x.com/Mmachala226945",
+    },
+    {
+      id: "instagram",
+      label: "Instagram",
+      href: "https://www.instagram.com/mmachala_?gwpx=dHV4cXJ2dTF1dHpr",
+    },
+    {
+      id: "facebook",
+      label: "Facebook",
+      href: "https://www.facebook.com/share/1Ee63jW7U8/",
+    },
   ] as const,
-  // Phase 5: replace with real receiving email address.
-  contactEmail: "hello@ogunsamidavid.com",
+  contactEmail: "Ogunsamidavid@gmail.com",
   copyrightYear: "2026",
+};
+
+export type PartnerLogo = {
+  name: string;
+  src: string;
 };
 
 export const proof = {
   metrics: [
-    { value: "$12M+", label: "Pipeline generated for clients" },
-    { value: "40+", label: "Startups advised" },
-    { value: "15", label: "Early-stage investments" },
-    { value: "3.2×", label: "Average sales growth" },
+    { value: "$10.5M+", label: "Web3 OTC & Investment Volume Facilitated" },
+    { value: "$69K+", label: "Direct Sales Revenue Generated" },
+    { value: "30+", label: "Businesses & Entrepreneurs Supported" },
+    { value: "10+", label: "VC Firms & Web3 Projects Backed" },
   ],
-  logos: ["Client 1", "Client 2", "Client 3", "Client 4", "Client 5", "Client 6"],
+  logos: [
+    { name: "AcquireFi", src: "/images/acquirefi.webp" },
+    { name: "LDA Capital", src: "/images/lda-capital.webp" },
+    { name: "ApeBond", src: "/images/apebond.webp" },
+    { name: "Amigoos Venture", src: "/images/amigoos-venture.webp" },
+    { name: "Enflux", src: "/images/enflux.webp" },
+  ] satisfies PartnerLogo[],
 };
 
 export const about = {
-  paragraphs: [
-    "I've spent my career on both sides of the table — building sales engines that bring in revenue, and backing early-stage founders with capital and strategy.",
-    "That combination shapes how I work: I look at a startup the way an investor does, then help the team sell like operators. Clear positioning, a repeatable pipeline, and numbers that hold up in a fundraise.",
+  headingLines: [
+    "Sales operator.",
+    "Business growth strategist.",
+    "Investment facilitator.",
   ],
-  tradingNote:
-    "Off the clock, I trade the markets — it keeps my instincts for risk sharp.",
+  paragraphs: [
+    "I’ve spent my career helping businesses generate revenue, strengthen customer relationships, and build sustainable growth strategies. Across sales and business development, I’ve generated over $69K in sales and helped 30+ businesses and young entrepreneurs improve customer acquisition and revenue generation.",
+    "My work also spans the Web3 investment ecosystem—facilitating over $10M in investment opportunities across OTC deals, supporting 10+ projects in fundraising, and partnering with 10+ venture capital firms.",
+    "Across both industries, the biggest challenge is trust. My approach is simple: build businesses that generate consistent revenue, connect founders with the right capital, and structure deals on transparency and aligned interests.",
+  ],
 };
 
 export type CaseStudy = {
   client: string;
   sector: string;
+  logoSrc: string | null;
+  badgeText?: string;
+  lightLogoBg?: boolean;
+  featured?: boolean;
   challenge: string;
   approach: string;
   result: string;
 };
 
-export const caseStudies: { items: CaseStudy[] } = {
-  items: [
+export type CaseStudyCategory = {
+  id: "business-growth" | "investor-relations";
+  label: string;
+  items: CaseStudy[];
+};
+
+export const caseStudies: { categories: CaseStudyCategory[] } = {
+  categories: [
     {
-      client: "Client A",
-      sector: "B2B SaaS · Seed",
-      challenge:
-        "Strong product, but founder-led sales had stalled and the pipeline was unpredictable.",
-      approach:
-        "Rebuilt the ICP, introduced a simple outbound playbook, and trained the first two sales hires.",
-      result: "Pipeline tripled in two quarters and the team closed its seed round.",
+      id: "business-growth",
+      label: "Business Growth",
+      items: [
+        {
+          client: "G-Mage Cutz",
+          sector: "Professional Grooming & Barbering",
+          logoSrc: "/images/gmage-cutz.webp",
+          featured: true,
+          challenge:
+            "Established client base, but pricing capped at ₦5,000 limited revenue potential and value perception.",
+          approach:
+            "Built tiered service packages with clearer value propositions, repositioned for premium pricing, and structured retention flows.",
+          result:
+            "Raised max haircut price from ₦5,000 to ₦13,000, doubled monthly revenue (2x), and added weekly new clients with stronger retention.",
+        },
+        {
+          client: "TCG Media House",
+          sector: "Media & Creative Services",
+          logoSrc: "/images/tcg-media-house.webp",
+          challenge:
+            "Inconsistent monthly client flow caused by low visibility and heavy reliance on passive referrals.",
+          approach:
+            "Introduced consistent content creation, intentional referral asks, structured cold outreach, and targeted industry networking.",
+          result:
+            "Shifted away from referral-only growth to an intentional acquisition system via content, outreach, and relationships.",
+        },
+        {
+          client: "Samlens",
+          sector: "Photography & Event Services",
+          logoSrc: "/images/samlens.webp",
+          challenge:
+            "Recurring demand existed, but the brand struggled to attract higher-value clients aligned with its pricing.",
+          approach:
+            "Rolled out storytelling-based content to communicate value and executed targeted cold outreach to event planners.",
+          result:
+            "Built active partnerships with 1–2 event planners, driving more consistent bookings and recurring revenue.",
+        },
+        {
+          client: "Stitch by Miracle",
+          sector: "Fashion & Clothing",
+          logoSrc: "/images/stitch-by-miracle.webp",
+          challenge:
+            "Needed stronger differentiation and positioning to win consistent customers in a competitive fashion market.",
+          approach:
+            "Led local competitor research to study top brands’ marketing and customer experience, adapting proven practices to a stronger identity.",
+          result:
+            "Generated increased, more consistent customer interest and onboarded 1–2 additional regular clients.",
+        },
+        {
+          client: "Caleb Adeosun (Lumi)",
+          sector: "Product Design",
+          logoSrc: "/images/caleb-adeosun.webp",
+          challenge:
+            "Strong technical design skill, but needed a clearer way to attract business owners and convert leads.",
+          approach:
+            "Introduced storytelling content around real business problem-solving, plus AI-assisted workflows to boost output and scale capacity.",
+          result:
+            "Supported plans to launch Lumi—expanding delivery capacity through team support and unlocking higher revenue potential.",
+        },
+        {
+          client: "Kalvigreen",
+          sector: "Haircare & Personal Care",
+          logoSrc: "/images/kalvigreen.webp",
+          lightLogoBg: true,
+          challenge:
+            "Needed better social media positioning to reach and convert customers experiencing haircare challenges.",
+          approach:
+            "Reworked profile/bio messaging and built problem-focused content connecting offerings directly to target customer needs.",
+          result:
+            "Drove stronger inbound interest with more prospective customers reaching out for haircare solutions.",
+        },
+        {
+          client: "KN Academy",
+          sector: "Trading & Financial Education",
+          logoSrc: null,
+          badgeText: "KN",
+          challenge:
+            "Needed stronger credibility and positioning to attract larger investors and build deeper client trust.",
+          approach:
+            "Built a transparency-first content strategy showcasing live trading activity, results, and investment value propositions.",
+          result:
+            "Generated inbound investor interest and opened opportunities for proprietary trading firm (prop firm) deals.",
+        },
+      ],
     },
     {
-      client: "Client B",
-      sector: "Fintech · Pre-seed",
-      challenge:
-        "Investors liked the idea but weren't convinced the team could reach customers.",
-      approach:
-        "Ran a 6-week sales sprint to prove demand and reshaped the pitch around real traction.",
-      result: "Secured paying pilots and a lead investor for the pre-seed round.",
-    },
-    {
-      client: "Client C",
-      sector: "Marketplace · Series A",
-      challenge:
-        "Revenue was growing, but sales cycles were long and deal sizes were shrinking.",
-      approach:
-        "Restructured pricing, tightened qualification, and set up weekly pipeline reviews.",
-      result: "Sales cycle cut by 40% while average deal size grew.",
+      id: "investor-relations",
+      label: "Investor Relations & OTC",
+      items: [
+        {
+          client: "AcquireFi",
+          sector: "Web3 Investments & OTC Transactions",
+          logoSrc: "/images/acquirefi.webp",
+          featured: true,
+          challenge:
+            "Sourcing liquid OTC opportunities consistently requires deep founder relationships and tight deal coordination.",
+          approach:
+            "Leveraged long-term founder relationship and Web3 network to coordinate liquid OTC deals across projects including Base AI, PepeCoin, and Sedra.",
+          result:
+            "Facilitated $5M+ in OTC transactions across 5+ projects and established a recurring deal-flow partnership.",
+        },
+        {
+          client: "LDA Capital",
+          sector: "Institutional Investment & Capital Markets",
+          logoSrc: "/images/lda-capital.webp",
+          challenge:
+            "Institutional investors need vetted, high-credibility Web3 deal flow and reliable execution networks.",
+          approach:
+            "Sourced and introduced vetted Web3 founders and coordinated OTC and strategic investment opportunities.",
+          result:
+            "Facilitated $3M+ in OTC and strategic investment transactions, deepening institutional Web3 deal access.",
+        },
+        {
+          client: "ApeBond",
+          sector: "Web3 Investment & OTC Ecosystem",
+          logoSrc: "/images/apebond.webp",
+          challenge:
+            "Fundraising Web3 projects need trusted OTC platforms and distribution networks to reach capital.",
+          approach:
+            "Introduced fundraising projects—including Fox AI, Sedra, and Cardera—into the ApeBond ecosystem for OTC fundraising.",
+          result:
+            "Facilitated $1M+ in OTC fundraising and expanded active deal flow across the platform.",
+        },
+        {
+          client: "Amigoos Venture",
+          sector: "Venture Capital & Web3 Investments",
+          logoSrc: "/images/amigoos-venture.webp",
+          challenge:
+            "Accessing credible Web3 projects and reliable deal flow requires strong trust and direct founder access.",
+          approach:
+            "Sourced Web3 teams, facilitated OTC transactions, and maintained ongoing deal coordination across crypto networks.",
+          result:
+            "Facilitated $500K+ in OTC transactions and forged new relationships with top crypto projects.",
+        },
+        {
+          client: "Enflux",
+          sector: "Web3 Investment & OTC Transactions",
+          logoSrc: "/images/enflux.webp",
+          challenge:
+            "Establishing dependable liquid OTC deal flow requires consistent sourcing and smooth transaction execution.",
+          approach:
+            "Identified liquid OTC opportunities and connected relevant Web3 projects with investment interests.",
+          result:
+            "Facilitated $500K+ in liquid OTC transactions and built an ongoing partnership for future volume.",
+        },
+      ],
     },
   ],
 };

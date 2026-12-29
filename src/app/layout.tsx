@@ -13,9 +13,10 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Ogunsami David — Sales & Investment",
+  title:
+    "Ogunsami David — Sales Operator, Business Growth Strategist & Investment Facilitator",
   description:
-    "Sales and investment expert helping startup founders and early-stage investors. Founder of SALIN.",
+    "Helping businesses build predictable revenue, and connecting Web3 founders with capital built on trust.",
 };
 
 export const viewport: Viewport = {

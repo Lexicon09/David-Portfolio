@@ -2,7 +2,7 @@ import { ButtonLink } from "@/components/ui";
 import { site } from "@/content/site";
 
 export function Hero() {
-  const roleTrack = site.heroRoles.join("   |   ");
+  const roleTrack = site.heroRoles.join("   ·   ");
 
   return (
     <section
@@ -54,9 +54,9 @@ export function Hero() {
             className="mt-4 w-full max-w-md overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
           >
             <div className="animate-marquee-rtl flex w-max whitespace-nowrap text-xs font-medium uppercase tracking-[0.28em] text-paper/85 sm:text-sm">
-              <span className="pr-8">{roleTrack}   |</span>
+              <span className="pr-8">{roleTrack}   ·</span>
               <span aria-hidden="true" className="pr-8">
-                {roleTrack}   |
+                {roleTrack}   ·
               </span>
             </div>
           </div>
@@ -69,8 +69,8 @@ export function Hero() {
             <ButtonLink href={site.ctas.bookCall.href}>
               {site.ctas.bookCall.label}
             </ButtonLink>
-            <ButtonLink href={site.ctas.inquiry.href} variant="secondary">
-              {site.ctas.inquiry.label}
+            <ButtonLink href={site.ctas.caseStudies.href} variant="secondary">
+              {site.ctas.caseStudies.label}
             </ButtonLink>
           </div>
         </div>

@@ -81,8 +81,15 @@ export function InquiryForm() {
                   Inquiry received
                 </p>
                 <p className="text-sm leading-relaxed text-muted">
-                  Thanks for reaching out. Your message is validated and ready —
-                  live email delivery will be connected in Phase 4.
+                  Thanks for reaching out. Your message has been validated. You
+                  can also reach {site.name} directly at{" "}
+                  <a
+                    href={`mailto:${site.contactEmail}`}
+                    className="text-gold-soft underline underline-offset-4 hover:text-gold"
+                  >
+                    {site.contactEmail}
+                  </a>
+                  .
                 </p>
                 <button
                   type="button"

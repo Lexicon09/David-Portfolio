@@ -21,15 +21,24 @@ export function ProofBar() {
 
         <div className="mt-10">
           <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-muted">
-            Clients &amp; partners
+            Investors &amp; partners
           </p>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {proof.logos.map((name) => (
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            {proof.logos.map((partner) => (
               <li
-                key={name}
-                className="flex h-12 items-center justify-center rounded-md border border-dashed border-line text-xs uppercase tracking-wider text-muted/80"
+                key={partner.name}
+                className="flex h-16 items-center gap-3 rounded-lg border border-line bg-ink/70 px-3.5 py-2.5"
               >
-                {name} logo
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={partner.src}
+                  alt={partner.name}
+                  loading="lazy"
+                  className="h-9 w-9 shrink-0 rounded-md object-contain"
+                />
+                <span className="truncate text-xs font-medium tracking-wide text-paper/90">
+                  {partner.name}
+                </span>
               </li>
             ))}
           </ul>
