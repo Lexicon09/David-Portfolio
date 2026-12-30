@@ -4,8 +4,11 @@ import { CuratedMedia } from "@/components/CuratedMedia";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { InquiryForm } from "@/components/InquiryForm";
+import { Metrics } from "@/components/Metrics";
 import { ODLogo } from "@/components/ODLogo";
 import { ProofBar } from "@/components/ProofBar";
+import { Reviews } from "@/components/Reviews";
+import { SplashScreen } from "@/components/SplashScreen";
 import { site } from "@/content/site";
 
 function SocialIcon({ id }: { id: (typeof site.socials)[number]["id"] }) {
@@ -23,7 +26,7 @@ function SocialIcon({ id }: { id: (typeof site.socials)[number]["id"] }) {
           className="size-4"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.8"
+          strokeWidth="1.9"
           aria-hidden="true"
         >
           <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -49,44 +52,42 @@ function SocialIcon({ id }: { id: (typeof site.socials)[number]["id"] }) {
 export default function Home() {
   return (
     <>
+      <SplashScreen />
       <Header />
       <main>
         <Hero />
         <ProofBar />
         <About />
         <CaseStudies />
+        <Metrics />
         <CuratedMedia />
+        <Reviews />
         <InquiryForm />
       </main>
-      <footer className="border-t border-line bg-ink">
+      <footer className="bg-canvas">
         <div className="mx-auto max-w-6xl px-5 py-10 sm:px-6 sm:py-12">
-          <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-start">
-            <a
-              href="#top"
-              aria-label={`${site.name} — back to top`}
-              className="inline-flex w-fit items-center text-gold"
-            >
-              <ODLogo className="size-14 shrink-0 sm:size-16" />
-            </a>
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-3">
+              <a
+                href="#top"
+                aria-label={`${site.name} — back to top`}
+                className="inline-flex items-center text-ink"
+              >
+                <ODLogo className="size-8 shrink-0" />
+              </a>
+              <span className="font-sans text-base font-semibold text-ink">
+                {site.name}
+              </span>
+            </div>
 
-            <div className="flex flex-col items-start gap-2.5 sm:items-end">
-              <p className="inline-flex items-center gap-2 text-xs font-medium text-paper/85">
-                <span
-                  aria-hidden="true"
-                  className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#34d399] ring-2 ring-[#34d399]/30"
-                />
-                Let&apos;s talk!
-              </p>
+            <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-4">
               <a
                 href={`mailto:${site.contactEmail}`}
-                className="text-base font-semibold text-paper transition-colors hover:text-gold-soft sm:text-lg"
+                className="font-mono text-xs text-muted transition-colors hover:text-ink"
               >
                 {site.contactEmail}
               </a>
-              <ul
-                className="mt-1.5 flex items-center gap-2"
-                aria-label="Social links"
-              >
+              <ul className="flex items-center gap-1.5" aria-label="Social links">
                 {site.socials.map((s) => (
                   <li key={s.id}>
                     <a
@@ -94,7 +95,7 @@ export default function Home() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={s.label}
-                      className="inline-flex size-8 items-center justify-center rounded-md text-paper/85 transition-colors hover:text-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                      className="inline-flex size-9 items-center justify-center rounded-none bg-surface text-ink/80 transition-colors hover:bg-ink hover:text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                     >
                       <SocialIcon id={s.id} />
                     </a>
@@ -104,21 +105,15 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-line pt-8 text-xs text-muted sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted sm:flex-row sm:items-center">
             <span>
               © {site.copyrightYear} {site.name}. All rights reserved.
             </span>
             <div className="flex items-center gap-6">
-              <a
-                href="#contact"
-                className="transition-colors hover:text-paper"
-              >
+              <a href="#contact" className="transition-colors hover:text-ink">
                 Privacy Policy
               </a>
-              <a
-                href="#contact"
-                className="transition-colors hover:text-paper"
-              >
+              <a href="#contact" className="transition-colors hover:text-ink">
                 Terms of Service
               </a>
             </div>

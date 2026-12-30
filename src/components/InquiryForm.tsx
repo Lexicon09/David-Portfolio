@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { SectionHeading } from "@/components/ui";
+import { RevealButton, SectionHeading } from "@/components/ui";
 import { site } from "@/content/site";
 
 type FormValues = {
@@ -57,27 +57,36 @@ export function InquiryForm() {
   }
 
   const inputClass =
-    "min-h-11 w-full rounded-lg border border-line bg-ink px-3.5 py-2.5 text-sm text-paper placeholder:text-muted/60 focus:border-gold focus:outline-none";
+    "min-h-11 w-full rounded-none border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 transition-colors focus:border-ink focus:outline-none";
+  const labelClass =
+    "mb-1.5 block font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted";
 
   return (
-    <section id="contact" className="border-t border-line bg-panel">
-      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-14">
-        <div className="grid gap-8 lg:grid-cols-[1fr_1.25fr] lg:gap-12">
+    <section id="contact" className="border-b border-line bg-canvas">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-24">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
           <div>
             <SectionHeading
+              index="06"
               eyebrow="Contact"
               title="Start a conversation."
             />
-            <p className="-mt-4 max-w-md text-sm leading-relaxed text-muted sm:text-base">
+            <p className="-mt-4 max-w-md text-base leading-relaxed text-muted">
               Share what you&apos;re building or raising, and {site.name} will
               follow up directly.
             </p>
+            <a
+              href={`mailto:${site.contactEmail}`}
+              className="mt-8 inline-flex min-h-11 items-center gap-2 border-b border-line-strong font-mono text-xs tracking-[0.06em] text-ink transition-colors hover:border-ink"
+            >
+              {site.contactEmail}
+            </a>
           </div>
 
-          <div className="rounded-xl border border-line bg-ink p-5 sm:p-6">
+          <div className="rounded-none border border-line bg-surface/50 p-6 sm:p-8">
             {submitted ? (
               <div className="space-y-4 py-4">
-                <p className="font-serif text-xl text-gold-soft">
+                <p className="font-sans text-xl font-semibold text-ink">
                   Inquiry received
                 </p>
                 <p className="text-sm leading-relaxed text-muted">
@@ -85,7 +94,7 @@ export function InquiryForm() {
                   can also reach {site.name} directly at{" "}
                   <a
                     href={`mailto:${site.contactEmail}`}
-                    className="text-gold-soft underline underline-offset-4 hover:text-gold"
+                    className="font-medium text-ink underline underline-offset-4"
                   >
                     {site.contactEmail}
                   </a>
@@ -94,13 +103,13 @@ export function InquiryForm() {
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="inline-flex min-h-11 items-center rounded-full border border-gold/60 px-5 text-sm font-semibold text-gold-soft transition-colors hover:bg-gold hover:text-ink"
+                  className="inline-flex h-9 items-center rounded-none border-0 bg-ink px-5 text-xs font-medium text-canvas transition-colors hover:bg-neutral-200"
                 >
                   Send another inquiry
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-4">
+              <form onSubmit={handleSubmit} noValidate className="space-y-7">
                 {/* Honeypot field for basic spam protection */}
                 <div className="sr-only" aria-hidden="true">
                   <label htmlFor="website">Website</label>
@@ -117,11 +126,11 @@ export function InquiryForm() {
                   />
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-7 sm:grid-cols-2 sm:gap-8">
                   <div>
                     <label
                       htmlFor="inquiry-name"
-                      className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-muted"
+                      className={labelClass}
                     >
                       Name
                     </label>
@@ -146,7 +155,7 @@ export function InquiryForm() {
                   <div>
                     <label
                       htmlFor="inquiry-company"
-                      className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-muted"
+                      className={labelClass}
                     >
                       Company Name
                     </label>
@@ -177,7 +186,7 @@ export function InquiryForm() {
                 <div>
                   <label
                     htmlFor="inquiry-email"
-                    className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-muted"
+                    className={labelClass}
                   >
                     Email
                   </label>
@@ -202,7 +211,7 @@ export function InquiryForm() {
                 <div>
                   <label
                     htmlFor="inquiry-message"
-                    className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-muted"
+                    className={labelClass}
                   >
                     Message
                   </label>
@@ -216,7 +225,7 @@ export function InquiryForm() {
                       setValues((prev) => ({ ...prev, message: e.target.value }))
                     }
                     aria-invalid={Boolean(errors.message)}
-                    className={inputClass}
+                    className={`${inputClass} resize-y`}
                   />
                   {errors.message ? (
                     <p className="mt-1 text-xs text-red-400">
@@ -225,12 +234,9 @@ export function InquiryForm() {
                   ) : null}
                 </div>
 
-                <button
-                  type="submit"
-                  className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-gold px-6 text-sm font-semibold text-ink transition-colors hover:bg-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:w-auto"
-                >
+                <RevealButton type="submit" className="w-full sm:w-auto">
                   Send Inquiry
-                </button>
+                </RevealButton>
               </form>
             )}
           </div>

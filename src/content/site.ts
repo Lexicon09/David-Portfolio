@@ -13,11 +13,12 @@ export const site = {
   heroVideo: {
     src: "/videos/hero-bg.webm" as string | null,
   },
+  /** Hero portrait. null = show framed monogram placeholder until a photo is provided. */
+  portraitSrc: null as string | null,
   salinLine: "Founder of SALIN",
-  headline:
-    "Helping businesses build predictable revenue, and connecting Web3 founders with capital built on trust.",
+  headline: "Scale predictable revenue and connect with aligned Web3 capital.",
   subhead:
-    "Helping businesses build predictable revenue, and connecting Web3 founders with capital built on trust.",
+    "Across direct sales and Web3 OTC & venture advisory, Ogunsami David helps founders build repeatable revenue engines, sharpen customer acquisition, and close capital structured on transparency and aligned interests.",
   ctas: {
     bookCall: { label: "Book a Call", href: "#contact" },
     caseStudies: { label: "View Case Studies", href: "#work" },
@@ -26,6 +27,7 @@ export const site = {
     { label: "About", href: "#about" },
     { label: "Work", href: "#work" },
     { label: "Sales Series", href: "#media" },
+    { label: "Reviews", href: "#reviews" },
     { label: "Contact", href: "#contact" },
   ],
   socials: [
@@ -67,11 +69,11 @@ export const proof = {
     { value: "10+", label: "VC Firms & Web3 Projects Backed" },
   ],
   logos: [
-    { name: "AcquireFi", src: "/images/acquirefi.webp" },
-    { name: "LDA Capital", src: "/images/lda-capital.webp" },
-    { name: "ApeBond", src: "/images/apebond.webp" },
-    { name: "Amigoos Venture", src: "/images/amigoos-venture.webp" },
-    { name: "Enflux", src: "/images/enflux.webp" },
+    { name: "AcquireFi", src: "/images/partners/acquirefi.webp" },
+    { name: "LDA Capital", src: "/images/partners/lda-capital.webp" },
+    { name: "ApeBond", src: "/images/partners/apebond.webp" },
+    { name: "Amigoos Venture", src: "/images/partners/amigoos-venture.webp" },
+    { name: "Enflux", src: "/images/partners/enflux-clean.webp" },
   ] satisfies PartnerLogo[],
 };
 
@@ -115,7 +117,7 @@ export const caseStudies: { categories: CaseStudyCategory[] } = {
         {
           client: "G-Mage Cutz",
           sector: "Professional Grooming & Barbering",
-          logoSrc: "/images/gmage-cutz.webp",
+          logoSrc: "/images/symbols/gmage-cutz.webp",
           featured: true,
           challenge:
             "Established client base, but pricing capped at ₦5,000 limited revenue potential and value perception.",
@@ -127,7 +129,7 @@ export const caseStudies: { categories: CaseStudyCategory[] } = {
         {
           client: "TCG Media House",
           sector: "Media & Creative Services",
-          logoSrc: "/images/tcg-media-house.webp",
+          logoSrc: "/images/symbols/tcg-media-house.webp",
           challenge:
             "Inconsistent monthly client flow caused by low visibility and heavy reliance on passive referrals.",
           approach:
@@ -138,7 +140,7 @@ export const caseStudies: { categories: CaseStudyCategory[] } = {
         {
           client: "Samlens",
           sector: "Photography & Event Services",
-          logoSrc: "/images/samlens.webp",
+          logoSrc: "/images/symbols/samlens.webp",
           challenge:
             "Recurring demand existed, but the brand struggled to attract higher-value clients aligned with its pricing.",
           approach:
@@ -149,7 +151,7 @@ export const caseStudies: { categories: CaseStudyCategory[] } = {
         {
           client: "Stitch by Miracle",
           sector: "Fashion & Clothing",
-          logoSrc: "/images/stitch-by-miracle.webp",
+          logoSrc: "/images/symbols/stitch-by-miracle.webp",
           challenge:
             "Needed stronger differentiation and positioning to win consistent customers in a competitive fashion market.",
           approach:
@@ -160,7 +162,7 @@ export const caseStudies: { categories: CaseStudyCategory[] } = {
         {
           client: "Caleb Adeosun (Lumi)",
           sector: "Product Design",
-          logoSrc: "/images/caleb-adeosun.webp",
+          logoSrc: "/images/symbols/caleb-adeosun.webp",
           challenge:
             "Strong technical design skill, but needed a clearer way to attract business owners and convert leads.",
           approach:
@@ -171,7 +173,7 @@ export const caseStudies: { categories: CaseStudyCategory[] } = {
         {
           client: "Kalvigreen",
           sector: "Haircare & Personal Care",
-          logoSrc: "/images/kalvigreen.webp",
+          logoSrc: "/images/symbols/kalvigreen.webp",
           lightLogoBg: true,
           challenge:
             "Needed better social media positioning to reach and convert customers experiencing haircare challenges.",
@@ -201,7 +203,7 @@ export const caseStudies: { categories: CaseStudyCategory[] } = {
         {
           client: "AcquireFi",
           sector: "Web3 Investments & OTC Transactions",
-          logoSrc: "/images/acquirefi.webp",
+          logoSrc: "/images/partners/acquirefi.webp",
           featured: true,
           challenge:
             "Sourcing liquid OTC opportunities consistently requires deep founder relationships and tight deal coordination.",
@@ -213,7 +215,7 @@ export const caseStudies: { categories: CaseStudyCategory[] } = {
         {
           client: "LDA Capital",
           sector: "Institutional Investment & Capital Markets",
-          logoSrc: "/images/lda-capital.webp",
+          logoSrc: "/images/partners/lda-capital.webp",
           challenge:
             "Institutional investors need vetted, high-credibility Web3 deal flow and reliable execution networks.",
           approach:
@@ -224,7 +226,7 @@ export const caseStudies: { categories: CaseStudyCategory[] } = {
         {
           client: "ApeBond",
           sector: "Web3 Investment & OTC Ecosystem",
-          logoSrc: "/images/apebond.webp",
+          logoSrc: "/images/partners/apebond.webp",
           challenge:
             "Fundraising Web3 projects need trusted OTC platforms and distribution networks to reach capital.",
           approach:
@@ -235,7 +237,7 @@ export const caseStudies: { categories: CaseStudyCategory[] } = {
         {
           client: "Amigoos Venture",
           sector: "Venture Capital & Web3 Investments",
-          logoSrc: "/images/amigoos-venture.webp",
+          logoSrc: "/images/partners/amigoos-venture.webp",
           challenge:
             "Accessing credible Web3 projects and reliable deal flow requires strong trust and direct founder access.",
           approach:
@@ -246,7 +248,7 @@ export const caseStudies: { categories: CaseStudyCategory[] } = {
         {
           client: "Enflux",
           sector: "Web3 Investment & OTC Transactions",
-          logoSrc: "/images/enflux.webp",
+          logoSrc: "/images/partners/enflux-clean.webp",
           challenge:
             "Establishing dependable liquid OTC deal flow requires consistent sourcing and smooth transaction execution.",
           approach:
@@ -375,4 +377,42 @@ export const media: {
       videoSrc: null,
     },
   ],
+};
+
+export type ReviewItem = {
+  id: string;
+  name: string;
+  role: string;
+  quote: string;
+};
+
+/**
+ * Demo placeholder reviews until real client/partner testimonials are provided.
+ */
+export const reviews = {
+  eyebrow: "Reviews",
+  title: "What founders & partners say.",
+  items: [
+    {
+      id: "rev-01",
+      name: "Demo Founder",
+      role: "Web3 Infrastructure · Seed",
+      quote:
+        "Placeholder review: Ogunsami brought structured investor intros and helped us close our round faster with zero wasted meetings.",
+    },
+    {
+      id: "rev-02",
+      name: "Demo Business Owner",
+      role: "Consumer Services · Lagos",
+      quote:
+        "Placeholder review: Repositioning our pricing and sales process doubled monthly revenue without adding ad spend.",
+    },
+    {
+      id: "rev-03",
+      name: "Demo VC Partner",
+      role: "Early-Stage Fund",
+      quote:
+        "Placeholder review: Every deal he brings is pre-vetted, transparent, and aligned from day one.",
+    },
+  ] satisfies ReviewItem[],
 };

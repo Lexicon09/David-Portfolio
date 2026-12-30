@@ -1,90 +1,123 @@
-import { ButtonLink } from "@/components/ui";
+"use client";
+
+import { useEffect, useRef } from "react";
+import { ButtonLink, useCardLanded, useSplashDone } from "@/components/ui";
 import { site } from "@/content/site";
 
+function HeroVisual() {
+  const cardLanded = useCardLanded();
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    if (cardLanded && videoRef.current) {
+      videoRef.current.play().catch(() => {});
+    }
+  }, [cardLanded]);
+
+  return (
+    <div
+      className={`w-full border bg-surface transition-colors duration-500 ${
+        cardLanded ? "border-line" : "border-transparent bg-transparent"
+      }`}
+    >
+      <div
+        id="hero-video-media"
+        className={`relative aspect-[10/11] w-full overflow-hidden ${
+          cardLanded ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        {site.portraitSrc ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={site.portraitSrc}
+            alt={`Portrait of ${site.name}`}
+            className="h-full w-full object-cover"
+            fetchPriority="high"
+          />
+        ) : site.heroVideo.src ? (
+          <video
+            ref={videoRef}
+            className="h-full w-full object-cover"
+            src={site.heroVideo.src}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+          />
+        ) : null}
+      </div>
+      <div
+        className={`border-t border-line bg-canvas px-4 py-3 font-mono text-[0.6rem] uppercase tracking-[0.16em] whitespace-nowrap text-ink/85 transition-all duration-600 delay-150 ease-[cubic-bezier(0.16,1,0.3,1)] sm:text-[0.68rem] ${
+          cardLanded ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+        }`}
+      >
+        {site.name} <span className="mx-1.5 text-muted">·</span>{" "}
+        <span className="text-muted">{site.salinLine}</span>
+      </div>
+    </div>
+  );
+}
+
 export function Hero() {
-  const roleTrack = site.heroRoles.join("   ·   ");
+  const cardLanded = useCardLanded();
+  const splashDone = useSplashDone();
 
   return (
     <section
       id="top"
-      className="relative mx-auto max-w-6xl px-4 pt-3 pb-8 sm:px-6 sm:pt-4 sm:pb-10"
+      className="relative overflow-hidden border-b border-line bg-canvas"
     >
-      {/* Large hero video/visual card (separate from click-to-play curated videos) */}
-      <div className="relative flex min-h-[calc(100dvh-5.5rem)] flex-col items-center justify-between overflow-hidden rounded-2xl border border-line bg-panel px-5 py-8 text-center sm:min-h-[540px] sm:px-8 sm:py-10">
-        {/* Background video layer (renders muted looping video once a src is provided) */}
-        {site.heroVideo.src ? (
-          <video
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
-            src={site.heroVideo.src}
-            autoPlay
-            muted
-            loop
-            playsInline
-            aria-hidden="true"
-          />
-        ) : (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(201,169,97,0.16),transparent_60%),linear-gradient(180deg,rgba(20,20,22,0.4)_0%,rgba(11,11,12,0.92)_100%)]"
-          />
-        )}
+      <div
+        aria-hidden="true"
+        className="bg-bw-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_85%)]"
+      />
 
-        {/* Subtle dark vignette for crisp text contrast */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-ink/45"
-        />
-
-        {/* Top bar inside the card */}
-        <div className="relative z-10 flex w-full items-center justify-end">
-          <span className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-muted">
-            {site.salinLine}
-          </span>
-        </div>
-
-        {/* Centerpiece: large name, right-to-left rotating roles, and CTAs */}
-        <div className="relative z-10 my-auto flex w-full max-w-3xl flex-col items-center py-6">
-          <h1 className="font-serif text-[clamp(2.5rem,1.4rem+5vw,5rem)] font-normal leading-[1.02] tracking-tight text-paper">
-            {site.name}
+      <div className="relative mx-auto grid max-w-6xl gap-8 px-5 pt-6 pb-10 sm:px-6 sm:pt-8 sm:pb-12 lg:grid-cols-[1.15fr_0.9fr] lg:items-center lg:gap-14 lg:pt-6 lg:pb-10">
+        {/* Left: Staggered Headline → Subhead → CTAs */}
+        <div className="order-2 flex max-w-lg flex-col items-start lg:order-1">
+          <h1
+            className={`font-sans text-[clamp(1.9rem,1.1rem+2.6vw,3rem)] leading-[1.08] font-bold tracking-tight text-ink transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+              cardLanded
+                ? "translate-y-0 opacity-100"
+                : "translate-y-5 opacity-0"
+            }`}
+          >
+            {site.headline}
           </h1>
 
-          {/* Rotating right-to-left role ticker */}
-          <div
-            aria-label={site.heroRoles.join(", ")}
-            className="mt-4 w-full max-w-md overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
+          <p
+            className={`mt-4 max-w-md text-sm leading-relaxed text-ink/75 transition-all duration-700 delay-150 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none sm:mt-5 sm:text-base ${
+              cardLanded
+                ? "translate-y-0 opacity-100"
+                : "translate-y-5 opacity-0"
+            }`}
           >
-            <div className="animate-marquee-rtl flex w-max whitespace-nowrap text-xs font-medium uppercase tracking-[0.28em] text-paper/85 sm:text-sm">
-              <span className="pr-8">{roleTrack}   ·</span>
-              <span aria-hidden="true" className="pr-8">
-                {roleTrack}   ·
-              </span>
-            </div>
-          </div>
-
-          <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
             {site.subhead}
           </p>
 
-          <div className="mt-7 flex w-full max-w-sm flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row">
-            <ButtonLink href={site.ctas.bookCall.href}>
+          <div
+            className={`mt-6 flex w-full flex-col gap-3 transition-opacity duration-300 sm:mt-7 sm:w-auto sm:flex-row ${
+              splashDone ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <ButtonLink href={site.ctas.bookCall.href} arrow="top-right">
               {site.ctas.bookCall.label}
             </ButtonLink>
-            <ButtonLink href={site.ctas.caseStudies.href} variant="secondary">
+            <ButtonLink
+              href={site.ctas.caseStudies.href}
+              variant="secondary"
+              arrow="down"
+            >
               {site.ctas.caseStudies.label}
             </ButtonLink>
           </div>
         </div>
 
-        {/* Animated up-and-down scroll indicator */}
-        <a
-          href="#proof"
-          aria-label="Scroll to track record"
-          className="relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-        >
-          <span className="flex h-9 w-5.5 items-start justify-center rounded-full border border-paper/60 p-1.5">
-            <span className="animate-scroll-dot size-1.5 rounded-full bg-gold-soft" />
-          </span>
-        </a>
+        {/* Right: Video + Attached Caption Bar */}
+        <div className="order-1 mx-auto w-full max-w-[340px] sm:max-w-[390px] lg:order-2 lg:ml-auto lg:mr-0 lg:max-w-[430px]">
+          <HeroVisual />
+        </div>
       </div>
     </section>
   );

@@ -1,18 +1,18 @@
-# PRD: Ogunsomi Mayowa — Personal Brand Website
+# PRD: Ogunsami David — Personal Brand Website
 
-> **Version one statement:** Version one helps startup founders and early-stage investors/VCs to quickly verify Ogunsomi Mayowa's sales and investment credibility and start a conversation. It does a styled "OM" logo and clear hero positioning him in sales and investment (with a subtle "Founder of SALIN" line), a proof bar with key metrics and past client logos, a brief About section (keeping trading as a minor note at most), 2–4 concise case studies, 10 curated direct-hosted videos with click-to-play thumbnails, Book a Call buttons linking to Calendly, a pre-footer inquiry form sent to his email, and links to his socials. It does not do a CMS for self-updating videos, the full 50+ video library, or a dedicated website/web app for SALIN yet. It works if the site generates 20 calls or inquiries per month and visitors can understand who he is, watch a video clip without slow page loads, and book a call or submit an inquiry on both mobile and desktop.
+> **Version one statement:** Version one helps startup founders and early-stage investors/VCs to quickly verify Ogunsami David's sales and investment credibility and start a conversation. It does a styled "OM" logo and clear hero positioning him in sales and investment (with a subtle "Founder of SALIN" line), a proof bar with key metrics and past client logos, a brief About section (keeping trading as a minor note at most), 2–4 concise case studies, 10 curated direct-hosted videos with click-to-play thumbnails, Book a Call buttons linking to Calendly, a pre-footer inquiry form sent to his email, and links to his socials. It does not do a CMS for self-updating videos, the full 50+ video library, or a dedicated website/web app for SALIN yet. It works if the site generates 20 calls or inquiries per month and visitors can understand who he is, watch a video clip without slow page loads, and book a call or submit an inquiry on both mobile and desktop.
 
 ---
 
 ## 1. Summary
 
-This is a personal brand website for **Ogunsomi Mayowa**, a sales and investment expert and Founder of SALIN. It is built primarily for startup founders and early-stage investors/VCs who hear about him and need to decide in under a minute whether he is credible enough to take a call with (and secondarily for people who discover him through his videos, speaking clips, or social channels). Its one job is to let visitors quickly verify his sales and investment track record, see how he thinks, and book a call or send an inquiry in one place.
+This is a personal brand website for **Ogunsami David**, a sales and investment expert and Founder of SALIN. It is built primarily for startup founders and early-stage investors/VCs who hear about him and need to decide in under a minute whether he is credible enough to take a call with (and secondarily for people who discover him through his videos, speaking clips, or social channels). Its one job is to let visitors quickly verify his sales and investment track record, see how he thinks, and book a call or send an inquiry in one place.
 
 ---
 
 ## 2. Problem
 
-- **Who has it:** Startup founders and early-stage investors/VCs who hear about Ogunsomi Mayowa and want to know what he does and whether to partner or collaborate with him.
+- **Who has it:** Startup founders and early-stage investors/VCs who hear about Ogunsami David and want to know what he does and whether to partner or collaborate with him.
 - **What they do today:** They reach out to him through Twitter or WhatsApp, and sometimes ask for his deck.
 - **Why that's painful:** There is no single, high-trust place where they can quickly verify his sales and investment track record, see how he thinks, and decide in under a minute whether he is credible enough to book a call—creating friction for busy founders/VCs and extra back-and-forth before a conversation even starts.
 
@@ -35,7 +35,7 @@ This is a personal brand website for **Ogunsomi Mayowa**, a sales and investment
 ### Must-haves
 
 1. **Styled "OM" Logo & Hero Positioning**
-   - A professional monogram/logo styled from the initials **OM** (for Ogunsomi Mayowa) suited to a sales and investment expert, paired with clear sales and investment positioning, a subtle **"Founder of SALIN"** line, and **Book a Call** and **Send an Inquiry** CTAs.
+   - A professional monogram/logo styled from the initials **OM** (for Ogunsami David) suited to a sales and investment expert, paired with clear sales and investment positioning, a subtle **"Founder of SALIN"** line, and **Book a Call** and **Send an Inquiry** CTAs.
    - *Why:* Visitors need to immediately recognize who he is, what he does, and how to take the next step within seconds of landing.
 
 2. **Proof Bar (Metrics & Client Logos)**
@@ -72,7 +72,7 @@ This is a personal brand website for **Ogunsomi Mayowa**, a sales and investment
 ## 6. User stories
 
 1. **Styled "OM" Logo & Hero Positioning**
-   - As a startup founder or VC landing on the site, I want to immediately see who Ogunsomi Mayowa is, what he does in sales and investment (including his subtle Founder of SALIN mention), and clear action buttons so that I can judge his relevance in seconds.
+   - As a startup founder or VC landing on the site, I want to immediately see who Ogunsami David is, what he does in sales and investment (including his subtle Founder of SALIN mention), and clear action buttons so that I can judge his relevance in seconds.
    - **Done when:** Opening the site on desktop and mobile shows the styled "OM" logo, his sales and investment headline, the "Founder of SALIN" line, and working **Book a Call** and **Send an Inquiry** buttons above the fold without clutter.
 
 2. **Proof Bar**
@@ -103,10 +103,10 @@ This is a personal brand website for **Ogunsomi Mayowa**, a sales and investment
   - The page must load quickly without downloading the 10 video files up front—only lightweight thumbnail images load initially, and each direct video file loads only when a visitor clicks play.
   - All sections, buttons, case studies, and the inquiry form must fit a small phone screen cleanly without horizontal scrolling or tiny tap targets.
 - **No secret keys in the frontend:**
-  - Any email-sending API keys or credentials used to deliver inquiry form submissions to Ogunsomi Mayowa's email must live strictly on the server/backend and never appear in frontend browser code.
+  - Any email-sending API keys or credentials used to deliver inquiry form submissions to Ogunsami David's email must live strictly on the server/backend and never appear in frontend browser code.
 - **Each user only sees their own data:**
   - Visitors only see public site content and their own form submission confirmation/error state.
-  - Inquiry form submissions (Name, Company Name, Email, Message) are sent privately to Ogunsomi Mayowa's email and are never stored publicly or visible to other visitors.
+  - Inquiry form submissions (Name, Company Name, Email, Message) are sent privately to Ogunsami David's email and are never stored publicly or visible to other visitors.
 
 ---
 
@@ -130,5 +130,5 @@ This is a personal brand website for **Ogunsomi Mayowa**, a sales and investment
 
 ### Assumptions
 
-- Startup founders and VCs who hear about Ogunsomi Mayowa will prefer visiting a single credibility page and booking via Calendly or submitting the inquiry form rather than DMing on Twitter/WhatsApp or asking for a deck (not yet tested with real users).
+- Startup founders and VCs who hear about Ogunsami David will prefer visiting a single credibility page and booking via Calendly or submitting the inquiry form rather than DMing on Twitter/WhatsApp or asking for a deck (not yet tested with real users).
 - Direct-hosted video files with click-to-play thumbnails will stream reliably enough on mobile data without needing a third-party video host like YouTube or Vimeo.
