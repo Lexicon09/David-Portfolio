@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type ButtonHTMLAttributes } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ButtonHTMLAttributes,
+} from "react";
 import {
   isCardLanded,
   isSplashFinished,
@@ -9,31 +15,11 @@ import {
 } from "@/lib/splashEvents";
 
 export function useCardLanded(): boolean {
-  const [landed, setLanded] = useState(false);
-
-  useEffect(() => {
-    if (isCardLanded()) {
-      setLanded(true);
-      return;
-    }
-    return onCardLanded(() => setLanded(true));
-  }, []);
-
-  return landed;
+  return useSyncExternalStore(onCardLanded, isCardLanded, () => false);
 }
 
 export function useSplashDone(): boolean {
-  const [done, setDone] = useState(false);
-
-  useEffect(() => {
-    if (isSplashFinished()) {
-      setDone(true);
-      return;
-    }
-    return onSplashDone(() => setDone(true));
-  }, []);
-
-  return done;
+  return useSyncExternalStore(onSplashDone, isSplashFinished, () => false);
 }
 
 export function useButtonReveal<T extends HTMLElement>() {

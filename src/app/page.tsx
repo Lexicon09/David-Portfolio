@@ -1,5 +1,6 @@
 import { About } from "@/components/About";
 import { CaseStudies } from "@/components/CaseStudies";
+import { ChoreographyProvider } from "@/components/ChoreographyContext";
 import { CuratedMedia } from "@/components/CuratedMedia";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
@@ -51,7 +52,7 @@ function SocialIcon({ id }: { id: (typeof site.socials)[number]["id"] }) {
 
 export default function Home() {
   return (
-    <>
+    <ChoreographyProvider>
       <SplashScreen />
       <Header />
       <main>
@@ -120,6 +121,6 @@ export default function Home() {
           </div>
         </div>
       </footer>
-    </>
+    </ChoreographyProvider>
   );
 }

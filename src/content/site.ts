@@ -12,13 +12,14 @@ export const site = {
   ],
   heroVideo: {
     src: "/videos/hero-bg.webm" as string | null,
+    poster: "/images/hero-poster.webp",
   },
   /** Hero portrait. null = show framed monogram placeholder until a photo is provided. */
   portraitSrc: null as string | null,
-  salinLine: "Founder of SALIN",
+  salinLine: "Founder, SALIN Academy",
   headline: "Scale predictable revenue and connect with aligned Web3 capital.",
   subhead:
-    "Across direct sales and Web3 OTC & venture advisory, Ogunsami David helps founders build repeatable revenue engines, sharpen customer acquisition, and close capital structured on transparency and aligned interests.",
+    "I help founders across direct sales and Web3 OTC & venture advisory build repeatable revenue engines, sharpen customer acquisition, and close capital structured on transparency and aligned interests.",
   ctas: {
     bookCall: { label: "Book a Call", href: "#contact" },
     caseStudies: { label: "View Case Studies", href: "#work" },
