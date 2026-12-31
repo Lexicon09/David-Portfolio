@@ -130,8 +130,8 @@ export function EditorialShowcase() {
       }}
       className="border-b border-line bg-[#0a0a0a]"
     >
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-24">
-        <div className="mx-auto w-full max-w-[520px]">
+      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16">
+        <div className="mx-auto w-full max-w-[540px]">
           {/* Framed Slide Stage — clean image only, no overlaid text or gradients */}
           <div
             className="relative aspect-[5/8] w-full touch-pan-y select-none overflow-hidden border border-line bg-[#0a0a0a]"
@@ -180,7 +180,7 @@ export function EditorialShowcase() {
                   alt={activeSlide.alt}
                   draggable={false}
                   loading={current === 0 ? "eager" : "lazy"}
-                  className="h-full w-full object-contain"
+                  className="h-full w-full object-cover"
                 />
               </motion.div>
             </AnimatePresence>
@@ -192,7 +192,7 @@ export function EditorialShowcase() {
               type="button"
               onClick={goPrev}
               aria-label="Previous slide"
-              className="inline-flex size-9 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-none border-0 bg-canvas text-ink transition-[background-color,color,transform] duration-150 active:scale-95 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-ink [@media(hover:hover)_and_(pointer:fine)]:hover:text-canvas"
+              className="inline-flex size-9 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-none border-0 bg-transparent text-ink transition-[background-color,color,transform] duration-150 active:scale-95 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-ink [@media(hover:hover)_and_(pointer:fine)]:hover:text-canvas"
             >
               <span aria-hidden="true">←</span>
             </button>
@@ -224,7 +224,7 @@ export function EditorialShowcase() {
               type="button"
               onClick={goNext}
               aria-label="Next slide"
-              className="inline-flex size-9 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-none border-0 bg-canvas text-ink transition-[background-color,color,transform] duration-150 active:scale-95 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-ink [@media(hover:hover)_and_(pointer:fine)]:hover:text-canvas"
+              className="inline-flex size-9 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-none border-0 bg-transparent text-ink transition-[background-color,color,transform] duration-150 active:scale-95 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-ink [@media(hover:hover)_and_(pointer:fine)]:hover:text-canvas"
             >
               <span aria-hidden="true">→</span>
             </button>

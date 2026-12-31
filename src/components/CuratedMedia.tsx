@@ -126,14 +126,12 @@ export function CuratedMedia() {
               transition={{ duration: 0.35, ease: FAST_OUT_EASE }}
               className="flex min-h-44 flex-col justify-between gap-6 p-6 sm:min-h-52 sm:p-8 lg:min-h-0"
             >
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted tabular-nums">
-                  Episode {item.number}
-                </p>
-                <h3 className="mt-3 font-sans text-xl leading-snug font-semibold text-ink sm:text-2xl">
-                  {item.title}
-                </h3>
-              </div>
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted tabular-nums">
+                Episode {item.number}
+              </p>
+              <h3 className="font-sans text-xl leading-snug font-semibold text-ink sm:text-2xl">
+                {item.title}
+              </h3>
             </motion.div>
           </div>
 
@@ -143,7 +141,7 @@ export function CuratedMedia() {
               type="button"
               onClick={() => goTo(current - 1)}
               aria-label="Previous episode"
-              className="inline-flex size-9 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-none border-0 bg-canvas text-ink transition-[background-color,color,transform] duration-150 active:scale-95 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-ink [@media(hover:hover)_and_(pointer:fine)]:hover:text-canvas"
+              className="inline-flex size-9 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-none border-0 bg-transparent text-ink transition-[background-color,color,transform] duration-150 active:scale-95 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-ink [@media(hover:hover)_and_(pointer:fine)]:hover:text-canvas"
             >
               <span aria-hidden="true">←</span>
             </button>
@@ -175,7 +173,7 @@ export function CuratedMedia() {
               type="button"
               onClick={() => goTo(current + 1)}
               aria-label="Next episode"
-              className="inline-flex size-9 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-none border-0 bg-canvas text-ink transition-[background-color,color,transform] duration-150 active:scale-95 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-ink [@media(hover:hover)_and_(pointer:fine)]:hover:text-canvas"
+              className="inline-flex size-9 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-none border-0 bg-transparent text-ink transition-[background-color,color,transform] duration-150 active:scale-95 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-ink [@media(hover:hover)_and_(pointer:fine)]:hover:text-canvas"
             >
               <span aria-hidden="true">→</span>
             </button>
