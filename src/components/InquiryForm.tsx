@@ -57,7 +57,7 @@ export function InquiryForm() {
   }
 
   const inputClass =
-    "min-h-11 w-full rounded-none border border-line-strong bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 transition-colors focus:border-ink focus:outline-none";
+    "min-h-11 w-full rounded-none border-0 bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 transition-colors focus:ring-1 focus:ring-ink/30 focus:outline-none";
   const labelClass =
     "mb-1.5 block font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted";
 
