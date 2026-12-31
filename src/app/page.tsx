@@ -2,6 +2,7 @@ import { About } from "@/components/About";
 import { CaseStudies } from "@/components/CaseStudies";
 import { ChoreographyProvider } from "@/components/ChoreographyContext";
 import { CuratedMedia } from "@/components/CuratedMedia";
+import { EditorialShowcase } from "@/components/EditorialShowcase";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { InquiryForm } from "@/components/InquiryForm";
@@ -63,6 +64,7 @@ export default function Home() {
         <CaseStudies />
         <CuratedMedia />
         <Reviews />
+        <EditorialShowcase />
         <InquiryForm />
       </main>
       <footer className="bg-canvas">
