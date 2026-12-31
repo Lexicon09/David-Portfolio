@@ -30,13 +30,14 @@ export function Header() {
   }, [menuOpen]);
 
   return (
-    <header
-      className={`sticky top-0 z-40 transition-colors duration-500 ${
-        hasMorphed
-          ? "border-b border-line bg-canvas/85 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent"
-      }`}
-    >
+    <>
+      <header
+        className={`sticky top-0 z-40 transition-colors duration-500 ${
+          hasMorphed
+            ? "border-b border-line bg-canvas/85 backdrop-blur-md"
+            : "border-b border-transparent bg-transparent"
+        }`}
+      >
       <div className="mx-auto grid h-16 max-w-6xl grid-cols-[auto_1fr_auto] items-center gap-4 px-5 sm:px-6">
         {/* Top-left: Circular icon glides horizontally from top-center; name reveals after landing */}
         <a
@@ -175,38 +176,26 @@ export function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            onClick={() => setMenuOpen((prev) => !prev)}
+            onClick={() => setMenuOpen(true)}
             initial={{ opacity: 0 }}
             animate={{ opacity: copyVisible ? 1 : 0 }}
             transition={{ duration: 0.3, ease: FAST_OUT_EASE }}
-            className="inline-flex size-9 items-center justify-center border border-line bg-surface text-ink transition-colors hover:bg-ink hover:text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:hidden"
+            className="inline-flex size-11 touch-manipulation items-center justify-center border border-line bg-surface text-ink transition-colors hover:bg-ink hover:text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:hidden"
           >
-            {menuOpen ? (
-              <svg
-                viewBox="0 0 24 24"
-                className="size-4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <path d="M6 6l12 12M18 6L6 18" />
-              </svg>
-            ) : (
-              <svg
-                viewBox="0 0 24 24"
-                className="size-4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <path d="M4 7h16M4 12h16M4 17h16" />
-              </svg>
-            )}
+            <svg
+              viewBox="0 0 24 24"
+              className="size-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
           </motion.button>
         </div>
       </div>
+      </header>
 
       <AnimatePresence>
         {menuOpen ? (
@@ -217,9 +206,9 @@ export function Header() {
             aria-label="Mobile navigation"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            exit={{ opacity: 0, transition: { duration: 0.18, ease: FAST_OUT_EASE } }}
             transition={{ duration: 0.25, ease: FAST_OUT_EASE }}
-            className="fixed inset-0 z-50 flex h-dvh flex-col bg-canvas/98 backdrop-blur-md md:hidden"
+            className="fixed inset-0 z-50 flex h-dvh flex-col bg-canvas md:hidden"
           >
             {/* Overlay Top Bar with Logo & Cancel (X) Button */}
             <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-5 sm:px-6">
@@ -234,16 +223,15 @@ export function Header() {
                 </span>
               </a>
 
-              <motion.button
+              <button
                 type="button"
                 aria-label="Close navigation menu"
                 onClick={() => setMenuOpen(false)}
-                whileTap={reduceMotion ? undefined : { transform: "scale(0.95)" }}
-                className="inline-flex size-9 items-center justify-center border border-line bg-surface text-ink transition-colors hover:bg-ink hover:text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="inline-flex size-11 cursor-pointer touch-manipulation items-center justify-center border border-line bg-surface text-ink transition-colors hover:bg-ink hover:text-canvas active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
                 <svg
                   viewBox="0 0 24 24"
-                  className="size-4"
+                  className="size-5"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2"
@@ -251,7 +239,7 @@ export function Header() {
                 >
                   <path d="M6 6l12 12M18 6L6 18" />
                 </svg>
-              </motion.button>
+              </button>
             </div>
 
             {/* Full-Viewport Navigation Links */}
@@ -299,6 +287,6 @@ export function Header() {
           </motion.div>
         ) : null}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
