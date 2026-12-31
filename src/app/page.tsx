@@ -59,8 +59,8 @@ export default function Home() {
         <Hero />
         <ProofBar />
         <About />
-        <CaseStudies />
         <Metrics />
+        <CaseStudies />
         <CuratedMedia />
         <Reviews />
         <InquiryForm />

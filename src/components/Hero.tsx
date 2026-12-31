@@ -130,6 +130,7 @@ function HeroActionLink({
   href,
   label,
   arrow,
+  arrowDown = false,
   variant,
   delay = 0,
   visible,
@@ -137,13 +138,15 @@ function HeroActionLink({
 }: {
   href: string;
   label: string;
-  arrow: "↗" | "↓";
+  arrow: "↗";
+  arrowDown?: boolean;
   variant: "primary" | "secondary";
   delay?: number;
   visible: boolean;
   reduceMotion: boolean;
 }) {
   const isPrimary = variant === "primary";
+  const arrowClass = arrowDown ? "inline-block rotate-[135deg]" : undefined;
 
   return (
     <motion.a
@@ -192,14 +195,16 @@ function HeroActionLink({
       >
         <span className="inline-flex items-center gap-1.5 transition-transform duration-300 ease-out group-hover:-translate-y-full">
           {label}
-          <span aria-hidden="true">{arrow}</span>
+          <span aria-hidden="true" className={arrowClass}>
+            {arrow}
+          </span>
         </span>
         <span
           aria-hidden="true"
           className="absolute inset-0 inline-flex translate-y-full items-center gap-1.5 transition-transform duration-300 ease-out group-hover:translate-y-0"
         >
           {label}
-          <span>{arrow}</span>
+          <span className={arrowClass}>{arrow}</span>
         </span>
       </motion.span>
     </motion.a>
@@ -282,7 +287,8 @@ export function Hero() {
             <HeroActionLink
               href={site.ctas.caseStudies.href}
               label={site.ctas.caseStudies.label}
-              arrow="↓"
+              arrow="↗"
+              arrowDown
               variant="secondary"
               delay={0.1}
               visible={buttonsVisible}
