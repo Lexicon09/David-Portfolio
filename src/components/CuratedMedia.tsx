@@ -120,14 +120,12 @@ export function CuratedMedia() {
               initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: FAST_OUT_EASE }}
-              className="flex flex-col justify-center p-6 sm:p-8"
+              className="flex min-h-44 flex-col justify-between gap-6 p-6 sm:min-h-52 sm:p-8 lg:min-h-0"
             >
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted tabular-nums">
-                Episode {item.number} of {String(items.length).padStart(2, "0")}
-                <span className="mx-2 text-line-strong">·</span>
-                {item.topic}
+                Episode {current + 1}
               </p>
-              <h3 className="mt-4 font-sans text-xl leading-snug font-semibold text-ink sm:text-2xl">
+              <h3 className="font-sans text-xl leading-snug font-semibold text-ink sm:text-2xl">
                 {item.title}
               </h3>
             </motion.div>

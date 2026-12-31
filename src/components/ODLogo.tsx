@@ -10,7 +10,7 @@ type LogoProps = {
 export function ODLogo({ className, title = "Ogunsami David" }: LogoProps) {
   return (
     <svg
-      viewBox="0 0 200 200"
+      viewBox="-4 -4 208 208"
       className={className}
       role="img"
       aria-label={title}
