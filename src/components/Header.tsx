@@ -38,7 +38,7 @@ export function Header() {
             : "border-b border-transparent bg-transparent"
         }`}
       >
-      <div className="mx-auto grid h-16 max-w-6xl grid-cols-[auto_1fr_auto] items-center gap-4 px-5 sm:px-6">
+      <div className="mx-auto grid h-16 max-w-6xl grid-cols-[auto_1fr_auto] items-center gap-2 px-4 sm:gap-4 sm:px-6">
         {/* Top-left: Circular icon glides horizontally from top-center; name reveals after landing */}
         <a
           href="#top"
@@ -117,11 +117,11 @@ export function Header() {
         </nav>
 
         {/* Top-right: "Book a Call ↗" wipes in right-to-left in place */}
-        <div className="col-start-3 flex items-center justify-end gap-2.5">
+        <div className="col-start-3 flex items-center justify-end gap-2 sm:gap-2.5">
           <motion.a
             href={site.ctas.bookCall.href}
             whileTap={reduceMotion ? undefined : { transform: "scale(0.97)" }}
-            className={`group relative inline-flex h-9 items-center justify-center overflow-hidden rounded-none border-0 px-3.5 text-xs font-medium text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:px-5 ${
+            className={`group relative inline-flex h-9 shrink-0 items-center justify-center overflow-hidden rounded-none border-0 px-3 text-[0.7rem] font-medium whitespace-nowrap text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:px-5 sm:text-xs ${
               buttonsVisible ? "pointer-events-auto" : "pointer-events-none"
             }`}
           >
@@ -180,7 +180,7 @@ export function Header() {
             initial={{ opacity: 0 }}
             animate={{ opacity: copyVisible ? 1 : 0 }}
             transition={{ duration: 0.3, ease: FAST_OUT_EASE }}
-            className="inline-flex size-11 touch-manipulation items-center justify-center border border-line bg-surface text-ink transition-colors hover:bg-ink hover:text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:hidden"
+            className="inline-flex size-9 shrink-0 touch-manipulation items-center justify-center border border-line bg-surface text-ink transition-colors hover:bg-ink hover:text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:hidden"
           >
             <svg
               viewBox="0 0 24 24"

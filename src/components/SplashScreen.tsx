@@ -31,7 +31,7 @@ export function SplashScreen() {
         initial={{ opacity: 1 }}
         animate={{ opacity: hasMorphed ? 0 : 1 }}
         transition={{ duration: 0.65, ease: FAST_OUT_EASE }}
-        className="pointer-events-none absolute inset-0 bg-[#0a0a0a]"
+        className="pointer-events-none absolute inset-0 bg-canvas"
       />
 
       {/* Top: Matches Header's exact h-16 row so ODLogo glides horizontally on the same line */}
