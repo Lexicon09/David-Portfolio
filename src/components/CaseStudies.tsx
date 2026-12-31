@@ -1,8 +1,12 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
+import { motion } from "motion/react";
+import { spring, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
 import { SectionHeading } from "@/components/ui";
 import { caseStudies, type CaseStudy } from "@/content/site";
+
+const FAST_OUT_EASE = [0.22, 1, 0.36, 1] as const;
 
 const steps = [
   { key: "challenge", label: "Challenge" },
@@ -15,16 +19,32 @@ function CaseStudyAccordionRow({
   index,
   isOpen,
   onToggle,
+  reduceMotion,
 }: {
   cs: CaseStudy;
   index: number;
   isOpen: boolean;
   onToggle: () => void;
+  reduceMotion: boolean;
 }) {
   const panelId = `cs-panel-${cs.client.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 
   return (
-    <li className="border-b border-line first:border-t">
+    <motion.li
+      initial={
+        reduceMotion
+          ? { opacity: 0 }
+          : { opacity: 0, y: 14, filter: "blur(2px)" }
+      }
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{
+        duration: 0.45,
+        delay: Math.min(index * 0.05, 0.25),
+        ease: FAST_OUT_EASE,
+      }}
+      className="border-b border-line first:border-t"
+    >
       <button
         type="button"
         aria-expanded={isOpen}
@@ -73,7 +93,13 @@ function CaseStudyAccordionRow({
       </button>
 
       {isOpen ? (
-        <div id={panelId} className="border-t border-line bg-surface/50 px-4 py-6 sm:px-16">
+        <motion.div
+          id={panelId}
+          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, ease: FAST_OUT_EASE }}
+          className="border-t border-line bg-surface/50 px-4 py-6 sm:px-16"
+        >
           <dl className="grid gap-6 md:grid-cols-3">
             {steps.map((s) => (
               <div key={s.key}>
@@ -94,9 +120,9 @@ function CaseStudyAccordionRow({
               </div>
             ))}
           </dl>
-        </div>
+        </motion.div>
       ) : null}
-    </li>
+    </motion.li>
   );
 }
 
@@ -105,6 +131,7 @@ export function CaseStudies() {
   const [activeId, setActiveId] = useState(categories[0].id);
   const [openClient, setOpenClient] = useState<string | null>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const reduceMotion = useShouldReduceMotion();
 
   function selectCategory(id: typeof activeId) {
     setActiveId(id);
@@ -136,7 +163,6 @@ export function CaseStudies() {
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-24">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <SectionHeading
-            index="03"
             eyebrow="Selected work"
             title="Outcomes, not opinions."
           />
@@ -149,7 +175,7 @@ export function CaseStudies() {
             {categories.map((cat, index) => {
               const selected = cat.id === activeId;
               return (
-                <button
+                <motion.button
                   key={cat.id}
                   ref={(el) => {
                     tabRefs.current[index] = el;
@@ -161,17 +187,28 @@ export function CaseStudies() {
                   tabIndex={selected ? 0 : -1}
                   onClick={() => selectCategory(cat.id)}
                   onKeyDown={(e) => handleTabKeyDown(e, index)}
-                  className={`h-9 shrink-0 rounded-none border-0 px-4 font-mono text-[0.65rem] uppercase tracking-[0.16em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:text-[0.7rem] ${
+                  whileTap={reduceMotion ? undefined : { transform: "scale(0.97)" }}
+                  className={`relative h-9 shrink-0 overflow-hidden rounded-none border-0 bg-surface px-4 font-mono text-[0.65rem] uppercase tracking-[0.16em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:text-[0.7rem] ${
                     selected
-                      ? "bg-ink text-canvas"
-                      : "bg-surface text-muted hover:bg-ink hover:text-canvas"
+                      ? "text-canvas"
+                      : "text-muted hover:text-ink"
                   }`}
                 >
-                  {cat.label}{" "}
-                  <span className="ml-1 tabular-nums opacity-75">
-                    ({cat.items.length})
+                  {selected ? (
+                    <motion.span
+                      layoutId="case-study-tab-pill"
+                      transition={spring.selection}
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-ink"
+                    />
+                  ) : null}
+                  <span className="relative z-10">
+                    {cat.label}{" "}
+                    <span className="ml-1 tabular-nums opacity-75">
+                      ({cat.items.length})
+                    </span>
                   </span>
-                </button>
+                </motion.button>
               );
             })}
           </div>
@@ -194,6 +231,7 @@ export function CaseStudies() {
                     cs={cs}
                     index={i}
                     isOpen={openClient === cs.client}
+                    reduceMotion={reduceMotion}
                     onToggle={() =>
                       setOpenClient((prev) =>
                         prev === cs.client ? null : cs.client

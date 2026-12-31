@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
+import { useShouldReduceMotion } from "@animate-ui/react/utils/motion";
 import { proof } from "@/content/site";
+
+const FAST_OUT_EASE = [0.22, 1, 0.36, 1] as const;
 
 type ParsedMetric = {
   prefix: string;
@@ -39,7 +43,8 @@ function CountUpValue({ value, start }: { value: string; start: boolean }) {
     const startedAt = performance.now();
 
     function step(now: number) {
-      const progress = duration === 0 ? 1 : Math.min((now - startedAt) / duration, 1);
+      const progress =
+        duration === 0 ? 1 : Math.min((now - startedAt) / duration, 1);
       // Ease out cubic
       const eased = 1 - Math.pow(1 - progress, 3);
       setDisplay(target * eased);
@@ -69,6 +74,7 @@ function CountUpValue({ value, start }: { value: string; start: boolean }) {
 export function Metrics() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [visible, setVisible] = useState(false);
+  const reduceMotion = useShouldReduceMotion();
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -113,15 +119,30 @@ export function Metrics() {
     >
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 sm:py-16">
         <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
-          {proof.metrics.map((m) => (
-            <div key={m.label} className="flex flex-col gap-1.5">
+          {proof.metrics.map((m, idx) => (
+            <motion.div
+              key={m.label}
+              initial={
+                reduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, y: 18, filter: "blur(2px)" }
+              }
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.5,
+                delay: idx * 0.08,
+                ease: FAST_OUT_EASE,
+              }}
+              className="flex flex-col gap-1.5"
+            >
               <dd className="font-sans text-[clamp(2rem,1.4rem+2.2vw,3.25rem)] leading-none font-bold tracking-tight tabular-nums text-ink">
                 <CountUpValue value={m.value} start={visible} />
               </dd>
               <dt className="font-mono text-[0.65rem] leading-relaxed uppercase tracking-[0.14em] text-muted">
                 {m.label}
               </dt>
-            </div>
+            </motion.div>
           ))}
         </dl>
       </div>

@@ -111,11 +111,7 @@ export function About() {
       <div className="sticky top-16 flex min-h-[calc(100dvh-4rem)] items-center py-8 sm:py-14">
         <div className="mx-auto grid w-full max-w-6xl gap-6 px-5 sm:gap-10 sm:px-6 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
           <div className="flex flex-col gap-3 sm:gap-5">
-            <Eyebrow>
-              <span className="font-semibold text-ink">02</span>
-              <span className="mx-2 text-line-strong">/</span>
-              About
-            </Eyebrow>
+            <Eyebrow>About</Eyebrow>
             <h2 className="font-sans text-[clamp(1.6rem,1.1rem+2.4vw,3.1rem)] leading-[1.06] font-semibold tracking-tight">
               {about.headingLines.map((line, index) => (
                 <span key={line} className="block text-ink">

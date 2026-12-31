@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { RevealButton, SectionHeading } from "@/components/ui";
+import { RevealButton, ScrollReveal, SectionHeading } from "@/components/ui";
 import { site } from "@/content/site";
 
 type FormValues = {
@@ -65,9 +65,8 @@ export function InquiryForm() {
     <section id="contact" className="border-b border-line bg-canvas">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-24">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
-          <div>
+          <ScrollReveal>
             <SectionHeading
-              index="06"
               eyebrow="Contact"
               title="Start a conversation."
             />
@@ -81,9 +80,9 @@ export function InquiryForm() {
             >
               {site.contactEmail}
             </a>
-          </div>
+          </ScrollReveal>
 
-          <div className="rounded-none border border-line bg-surface/50 p-6 sm:p-8">
+          <ScrollReveal delay={0.1} className="rounded-none border border-line bg-surface/50 p-6 sm:p-8">
             {submitted ? (
               <div className="space-y-4 py-4">
                 <p className="font-sans text-xl font-semibold text-ink">
@@ -239,7 +238,7 @@ export function InquiryForm() {
                 </RevealButton>
               </form>
             )}
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

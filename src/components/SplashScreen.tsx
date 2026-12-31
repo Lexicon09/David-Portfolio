@@ -10,7 +10,7 @@ import {
 import { site } from "@/content/site";
 
 export function SplashScreen() {
-  const { stage, progress, hasMorphed, skip } = useChoreography();
+  const { stage, progress, hasMorphed } = useChoreography();
   const reduceMotion = useShouldReduceMotion();
 
   if (stage === "done") return null;
@@ -56,26 +56,13 @@ export function SplashScreen() {
           )}
         </div>
 
-        <div className="flex justify-end">
-          <motion.button
-            type="button"
-            onClick={skip}
-            initial={{ opacity: 1 }}
-            animate={{ opacity: textsVisible ? 1 : 0 }}
-            transition={{ duration: 0.25, ease: FAST_OUT_EASE }}
-            className={`inline-flex min-h-9 items-center justify-end font-mono text-[0.65rem] uppercase tracking-[0.18em] text-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
-              textsVisible ? "pointer-events-auto" : "pointer-events-none"
-            }`}
-          >
-            Skip
-          </motion.button>
-        </div>
+        <span aria-hidden="true" />
       </div>
 
-      {/* Center: Flanking Name + Centered Preview Card */}
-      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center gap-5 px-5 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-8 sm:px-6 md:gap-12">
-        {/* Left: Ogunsami + Founder of SALIN */}
-        <div className="flex flex-col items-center text-center sm:items-end sm:text-right">
+      {/* Center: Flanking Name + Centered Preview Card (side-by-side on mobile & desktop) */}
+      <div className="relative z-10 mx-auto grid w-full max-w-5xl flex-1 grid-cols-[1fr_auto_1fr] items-center gap-2.5 px-3 sm:gap-8 sm:px-6 md:gap-12">
+        {/* Left: Ogunsami + Founder, SALIN Academy */}
+        <div className="flex min-w-0 flex-col items-end text-right">
           <motion.span
             initial={reduceMotion ? { opacity: 0 } : { x: -16, opacity: 0 }}
             animate={
@@ -90,7 +77,7 @@ export function SplashScreen() {
               delay: textsVisible ? 0.8 : 0,
               ease: FAST_OUT_EASE,
             }}
-            className="font-sans text-2xl font-bold tracking-[0.06em] text-ink uppercase sm:text-3xl md:text-4xl"
+            className="font-sans text-sm font-bold tracking-[0.04em] text-ink uppercase sm:text-3xl sm:tracking-[0.06em] md:text-4xl"
           >
             Ogunsami
           </motion.span>
@@ -108,7 +95,7 @@ export function SplashScreen() {
               delay: textsVisible ? 1.05 : 0,
               ease: FAST_OUT_EASE,
             }}
-            className="mt-1 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-muted sm:text-[0.68rem]"
+            className="mt-1 font-mono text-[0.5rem] uppercase tracking-[0.12em] text-muted sm:text-[0.68rem] sm:tracking-[0.2em]"
           >
             {site.salinLine}
           </motion.span>
@@ -133,7 +120,7 @@ export function SplashScreen() {
               clipPath: { duration: 0.85, ease: FAST_OUT_EASE },
               layout: { duration: 0.9, ease: FAST_OUT_EASE },
             }}
-            className="relative aspect-[10/11] w-36 overflow-hidden border border-line-strong bg-surface shadow-2xl sm:w-44 md:w-52"
+            className="relative aspect-[10/11] w-24 overflow-hidden bg-surface shadow-2xl sm:w-40 md:w-52"
           >
             {splashMediaSrc ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -147,13 +134,13 @@ export function SplashScreen() {
           </motion.div>
         ) : (
           <div
-            className="aspect-[10/11] w-36 opacity-0 sm:w-44 md:w-52"
+            className="aspect-[10/11] w-24 opacity-0 sm:w-40 md:w-52"
             aria-hidden="true"
           />
         )}
 
         {/* Right: Sales & Investment + David */}
-        <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
+        <div className="flex min-w-0 flex-col items-start text-left">
           <motion.span
             initial={reduceMotion ? { opacity: 0 } : { y: -12, opacity: 0 }}
             animate={
@@ -168,7 +155,7 @@ export function SplashScreen() {
               delay: textsVisible ? 1.05 : 0,
               ease: FAST_OUT_EASE,
             }}
-            className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-muted sm:text-[0.68rem]"
+            className="font-mono text-[0.5rem] uppercase tracking-[0.12em] text-muted sm:text-[0.68rem] sm:tracking-[0.2em]"
           >
             Sales &amp; Investment
           </motion.span>
@@ -186,7 +173,7 @@ export function SplashScreen() {
               delay: textsVisible ? 0.8 : 0,
               ease: FAST_OUT_EASE,
             }}
-            className="mt-1 font-sans text-2xl font-bold tracking-[0.06em] text-ink uppercase sm:text-3xl md:text-4xl"
+            className="mt-1 font-sans text-sm font-bold tracking-[0.04em] text-ink uppercase sm:text-3xl sm:tracking-[0.06em] md:text-4xl"
           >
             David
           </motion.span>

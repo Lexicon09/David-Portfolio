@@ -6,13 +6,18 @@ import {
   useState,
   useSyncExternalStore,
   type ButtonHTMLAttributes,
+  type ReactNode,
 } from "react";
+import { motion } from "motion/react";
+import { useShouldReduceMotion } from "@animate-ui/react/utils/motion";
 import {
   isCardLanded,
   isSplashFinished,
   onCardLanded,
   onSplashDone,
 } from "@/lib/splashEvents";
+
+const FAST_OUT_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function useCardLanded(): boolean {
   return useSyncExternalStore(onCardLanded, isCardLanded, () => false);
@@ -48,11 +53,39 @@ export function useButtonReveal<T extends HTMLElement>() {
   return { ref, revealed: splashDone && inView };
 }
 
+export function ScrollReveal({
+  children,
+  delay = 0,
+  className = "",
+}: {
+  children: ReactNode;
+  delay?: number;
+  className?: string;
+}) {
+  const reduceMotion = useShouldReduceMotion();
+
+  return (
+    <motion.div
+      initial={
+        reduceMotion
+          ? { opacity: 0 }
+          : { opacity: 0, y: 18, filter: "blur(2px)" }
+      }
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.55, delay, ease: FAST_OUT_EASE }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 export function Eyebrow({
   children,
   className = "",
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
 }) {
   return (
@@ -73,8 +106,20 @@ export function SectionHeading({
   eyebrow: string;
   title: string;
 }) {
+  const reduceMotion = useShouldReduceMotion();
+
   return (
-    <div className="mb-10 flex flex-col gap-3 sm:mb-12">
+    <motion.div
+      initial={
+        reduceMotion
+          ? { opacity: 0 }
+          : { opacity: 0, y: 16, filter: "blur(2px)" }
+      }
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.55, ease: FAST_OUT_EASE }}
+      className="mb-10 flex flex-col gap-3 sm:mb-12"
+    >
       <Eyebrow>
         {index ? <span className="font-semibold text-ink">{index}</span> : null}
         {index ? <span className="mx-2 text-line-strong">/</span> : null}
@@ -83,14 +128,14 @@ export function SectionHeading({
       <h2 className="font-sans text-[clamp(2rem,1.3rem+2.5vw,3.1rem)] leading-[1.06] font-semibold tracking-tight text-ink">
         {title}
       </h2>
-    </div>
+    </motion.div>
   );
 }
 
 const arrowGlyph = {
   right: "→",
   "top-right": "↗",
-  down: "↓",
+  down: "↗",
 } as const;
 
 export function ButtonLink({
@@ -101,51 +146,78 @@ export function ButtonLink({
   className = "",
 }: {
   href: string;
-  children: React.ReactNode;
+  children: ReactNode;
   variant?: "primary" | "secondary";
   arrow?: keyof typeof arrowGlyph;
   className?: string;
 }) {
   const { ref, revealed } = useButtonReveal<HTMLAnchorElement>();
+  const reduceMotion = useShouldReduceMotion();
 
-  const base =
-    "group relative inline-flex h-9 items-center justify-center overflow-hidden rounded-none border-0 px-5 text-xs font-medium active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
-  const textColor =
-    variant === "primary"
-      ? "text-canvas"
-      : "text-ink group-hover:text-canvas";
-  const bgColor =
-    variant === "primary"
-      ? "bg-ink group-hover:bg-neutral-200"
-      : "bg-surface group-hover:bg-ink";
+  const isPrimary = variant === "primary";
   const glyph = arrowGlyph[arrow];
+  const arrowClass = arrow === "down" ? "inline-block rotate-[135deg]" : undefined;
 
   return (
-    <a ref={ref} href={href} className={`${base} ${textColor} ${className}`}>
-      <span
+    <motion.a
+      ref={ref}
+      href={href}
+      whileTap={reduceMotion ? undefined : { transform: "scale(0.97)" }}
+      className={`group relative inline-flex h-10 items-center justify-center overflow-hidden rounded-none px-5 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+        isPrimary ? "text-canvas" : "text-ink hover:text-canvas"
+      } ${className}`}
+    >
+      <motion.span
         aria-hidden="true"
-        className={`absolute inset-0 origin-left transition-[transform,background-color] duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${bgColor} ${
-          revealed ? "scale-x-100" : "scale-x-0"
+        initial={reduceMotion ? { opacity: 0 } : { scaleX: 0 }}
+        animate={
+          revealed
+            ? reduceMotion
+              ? { opacity: 1 }
+              : { scaleX: 1 }
+            : reduceMotion
+              ? { opacity: 0 }
+              : { scaleX: 0 }
+        }
+        transition={{ duration: 0.55, ease: FAST_OUT_EASE }}
+        style={{ transformOrigin: "left" }}
+        className={`absolute inset-0 transition-colors duration-200 ${
+          isPrimary
+            ? "bg-ink group-hover:bg-neutral-200"
+            : "border border-line bg-surface group-hover:bg-ink"
         }`}
       />
-      <span
-        className={`relative z-10 inline-flex items-center gap-1.5 overflow-hidden transition-[opacity,transform] duration-300 delay-[280ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
-          revealed ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
-        }`}
+      <motion.span
+        initial={reduceMotion ? { opacity: 0 } : { y: 6, opacity: 0 }}
+        animate={
+          revealed
+            ? { y: 0, opacity: 1 }
+            : reduceMotion
+              ? { opacity: 0 }
+              : { y: 6, opacity: 0 }
+        }
+        transition={{
+          duration: 0.35,
+          delay: revealed ? 0.26 : 0,
+          ease: FAST_OUT_EASE,
+        }}
+        className="relative z-10 inline-flex items-center gap-1.5 overflow-hidden"
       >
         <span className="inline-flex items-center gap-1.5 transition-transform duration-300 ease-out group-hover:-translate-y-full">
           {children}
-          <span aria-hidden="true">{glyph}</span>
+          <span aria-hidden="true" className={arrowClass}>
+            {glyph}
+          </span>
         </span>
         <span
           aria-hidden="true"
           className="absolute inset-0 inline-flex translate-y-full items-center gap-1.5 transition-transform duration-300 ease-out group-hover:translate-y-0"
         >
           {children}
-          <span>{glyph}</span>
+          <span className={arrowClass}>{glyph}</span>
         </span>
-      </span>
-    </a>
+      </motion.span>
+    </motion.a>
   );
 }
 
@@ -153,42 +225,74 @@ export function RevealButton({
   children,
   arrow = "right",
   className = "",
-  ...props
+  type = "button",
+  onClick,
+  disabled,
+  "aria-label": ariaLabel,
 }: ButtonHTMLAttributes<HTMLButtonElement> & {
   arrow?: keyof typeof arrowGlyph;
 }) {
   const { ref, revealed } = useButtonReveal<HTMLButtonElement>();
+  const reduceMotion = useShouldReduceMotion();
   const glyph = arrowGlyph[arrow];
+  const arrowClass = arrow === "down" ? "inline-block rotate-[135deg]" : undefined;
 
   return (
-    <button
+    <motion.button
       ref={ref}
-      className={`group relative inline-flex h-9 items-center justify-center overflow-hidden rounded-none border-0 px-5 text-xs font-medium text-canvas active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${className}`}
-      {...props}
+      type={type}
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={ariaLabel}
+      whileTap={reduceMotion ? undefined : { transform: "scale(0.97)" }}
+      className={`group relative inline-flex h-10 items-center justify-center overflow-hidden rounded-none border-0 px-5 text-xs font-medium text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${className}`}
     >
-      <span
+      <motion.span
         aria-hidden="true"
-        className={`absolute inset-0 origin-left bg-ink transition-[transform,background-color] duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:bg-neutral-200 motion-reduce:transition-none ${
-          revealed ? "scale-x-100" : "scale-x-0"
-        }`}
+        initial={reduceMotion ? { opacity: 0 } : { scaleX: 0 }}
+        animate={
+          revealed
+            ? reduceMotion
+              ? { opacity: 1 }
+              : { scaleX: 1 }
+            : reduceMotion
+              ? { opacity: 0 }
+              : { scaleX: 0 }
+        }
+        transition={{ duration: 0.55, ease: FAST_OUT_EASE }}
+        style={{ transformOrigin: "left" }}
+        className="absolute inset-0 bg-ink transition-colors duration-200 group-hover:bg-neutral-200"
       />
-      <span
-        className={`relative z-10 inline-flex items-center gap-1.5 overflow-hidden transition-[opacity,transform] duration-300 delay-[280ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
-          revealed ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
-        }`}
+      <motion.span
+        initial={reduceMotion ? { opacity: 0 } : { y: 6, opacity: 0 }}
+        animate={
+          revealed
+            ? { y: 0, opacity: 1 }
+            : reduceMotion
+              ? { opacity: 0 }
+              : { y: 6, opacity: 0 }
+        }
+        transition={{
+          duration: 0.35,
+          delay: revealed ? 0.26 : 0,
+          ease: FAST_OUT_EASE,
+        }}
+        className="relative z-10 inline-flex items-center gap-1.5 overflow-hidden"
       >
         <span className="inline-flex items-center gap-1.5 transition-transform duration-300 ease-out group-hover:-translate-y-full">
           {children}
-          <span aria-hidden="true">{glyph}</span>
+          <span aria-hidden="true" className={arrowClass}>
+            {glyph}
+          </span>
         </span>
         <span
           aria-hidden="true"
           className="absolute inset-0 inline-flex translate-y-full items-center gap-1.5 transition-transform duration-300 ease-out group-hover:translate-y-0"
         >
           {children}
-          <span>{glyph}</span>
+          <span className={arrowClass}>{glyph}</span>
         </span>
-      </span>
-    </button>
+      </motion.span>
+    </motion.button>
   );
 }

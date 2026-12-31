@@ -1,18 +1,24 @@
+"use client";
+
+import { motion } from "motion/react";
+import { useShouldReduceMotion } from "@animate-ui/react/utils/motion";
 import { proof } from "@/content/site";
 
 export function ProofBar() {
-  // Repeat each half twice (10 items per half) so the -50% seamless loop
-  // spans well past any desktop/ultrawide viewport with zero empty gap.
   const halfTrack = [...proof.logos, ...proof.logos];
+  const reduceMotion = useShouldReduceMotion();
 
   return (
-    <section
+    <motion.section
       id="proof"
       aria-label="Trusted by"
+      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       className="border-b border-line bg-canvas py-5"
     >
       <div className="relative mx-auto flex max-w-6xl items-center overflow-hidden px-5 sm:px-6">
-        {/* Left-pinned overlay: scrolling logos pass underneath this label */}
         <div className="relative z-20 flex shrink-0 items-center bg-canvas py-1 pr-6 sm:pr-8">
           <span className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.22em] text-muted">
             Trusted By
@@ -23,7 +29,6 @@ export function ProofBar() {
           />
         </div>
 
-        {/* Continuous marquee track on the same line */}
         <div className="relative z-10 min-w-0 flex-1 overflow-hidden">
           <div className="animate-marquee-rtl flex w-max items-center">
             {[0, 1].map((dup) => (
@@ -53,13 +58,12 @@ export function ProofBar() {
             ))}
           </div>
 
-          {/* Right-edge soft fade */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 right-0 z-20 w-10 bg-gradient-to-l from-canvas to-transparent sm:w-14"
           />
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

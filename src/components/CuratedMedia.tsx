@@ -1,14 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { SectionHeading } from "@/components/ui";
+import { motion } from "motion/react";
+import { useShouldReduceMotion } from "@animate-ui/react/utils/motion";
+import { ScrollReveal, SectionHeading } from "@/components/ui";
 import { media } from "@/content/site";
+
+const FAST_OUT_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function CuratedMedia() {
   const items = media.items;
   const [current, setCurrent] = useState(0);
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [failedId, setFailedId] = useState<string | null>(null);
+  const reduceMotion = useShouldReduceMotion();
 
   const item = items[current];
   const isPlaying = playingId === item.id;
@@ -25,17 +30,19 @@ export function CuratedMedia() {
     <section id="media" className="border-b border-line bg-surface/60">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-24">
         <SectionHeading
-          index="04"
           eyebrow={media.eyebrow}
           title={media.title}
         />
 
-        <p className="-mt-6 mb-10 max-w-xl text-base text-muted sm:mb-12">
-          {media.subtitle}
-        </p>
+        <ScrollReveal>
+          <p className="-mt-6 mb-10 max-w-xl text-base text-muted sm:mb-12">
+            {media.subtitle}
+          </p>
+        </ScrollReveal>
 
         {/* Active Video Slide */}
-        <article className="overflow-hidden rounded-none border border-line bg-canvas">
+        <ScrollReveal delay={0.08}>
+          <article className="overflow-hidden rounded-none border border-line bg-canvas">
           <div className="grid lg:grid-cols-[1.45fr_1fr]">
             <div className="relative aspect-video w-full overflow-hidden border-b border-line bg-ink lg:border-r lg:border-b-0">
               {isPlaying && item.videoSrc && !isFailed ? (
@@ -103,7 +110,13 @@ export function CuratedMedia() {
               )}
             </div>
 
-            <div className="flex flex-col justify-center p-6 sm:p-8">
+            <motion.div
+              key={item.id}
+              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: FAST_OUT_EASE }}
+              className="flex flex-col justify-center p-6 sm:p-8"
+            >
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted tabular-nums">
                 Episode {item.number} of {String(items.length).padStart(2, "0")}
                 <span className="mx-2 text-line-strong">·</span>
@@ -112,19 +125,20 @@ export function CuratedMedia() {
               <h3 className="mt-4 font-sans text-xl leading-snug font-semibold text-ink sm:text-2xl">
                 {item.title}
               </h3>
-            </div>
+            </motion.div>
           </div>
 
           {/* Carousel Controls Bar */}
           <div className="flex items-center justify-between gap-4 border-t border-line bg-surface/70 px-4 py-3 sm:px-6">
-            <button
+            <motion.button
               type="button"
               onClick={() => goTo(current - 1)}
               aria-label="Previous episode"
+              whileTap={reduceMotion ? undefined : { transform: "scale(0.95)" }}
               className="inline-flex size-9 items-center justify-center rounded-none border-0 bg-canvas text-ink transition-colors hover:bg-ink hover:text-canvas"
             >
               <span aria-hidden="true">←</span>
-            </button>
+            </motion.button>
 
             <div
               className="flex flex-wrap items-center justify-center gap-1.5"
@@ -149,16 +163,18 @@ export function CuratedMedia() {
               })}
             </div>
 
-            <button
+            <motion.button
               type="button"
               onClick={() => goTo(current + 1)}
               aria-label="Next episode"
+              whileTap={reduceMotion ? undefined : { transform: "scale(0.95)" }}
               className="inline-flex size-9 items-center justify-center rounded-none border-0 bg-canvas text-ink transition-colors hover:bg-ink hover:text-canvas"
             >
               <span aria-hidden="true">→</span>
-            </button>
+            </motion.button>
           </div>
         </article>
+        </ScrollReveal>
       </div>
     </section>
   );

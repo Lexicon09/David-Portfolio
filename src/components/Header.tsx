@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useShouldReduceMotion } from "@animate-ui/react/utils/motion";
 import { ODLogo } from "@/components/ODLogo";
 import {
@@ -17,11 +17,16 @@ export function Header() {
 
   useEffect(() => {
     if (!menuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") setMenuOpen(false);
     }
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [menuOpen]);
 
   return (
@@ -47,7 +52,14 @@ export function Header() {
               }}
               className="inline-flex shrink-0"
             >
-              <ODLogo className="size-8 shrink-0" />
+              <motion.div
+                initial={reduceMotion ? false : { rotate: 0 }}
+                animate={reduceMotion ? { rotate: 0 } : { rotate: -720 }}
+                transition={{ duration: 0.9, ease: FAST_OUT_EASE }}
+                className="inline-flex shrink-0"
+              >
+                <ODLogo className="size-8 shrink-0" />
+              </motion.div>
             </motion.div>
           ) : (
             <span className="inline-flex size-8 shrink-0 opacity-0" aria-hidden="true">
@@ -196,30 +208,97 @@ export function Header() {
         </div>
       </div>
 
-      {menuOpen ? (
-        <nav
-          id="mobile-nav"
-          aria-label="Mobile"
-          className="border-t border-line bg-canvas px-5 py-3 md:hidden"
-        >
-          <ul className="flex flex-col divide-y divide-line">
-            {site.navLinks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="flex min-h-11 items-center justify-between font-mono text-xs uppercase tracking-[0.18em] text-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      <AnimatePresence>
+        {menuOpen ? (
+          <motion.div
+            id="mobile-nav"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25, ease: FAST_OUT_EASE }}
+            className="fixed inset-0 z-50 flex h-dvh flex-col bg-canvas/98 backdrop-blur-md md:hidden"
+          >
+            {/* Overlay Top Bar with Logo & Cancel (X) Button */}
+            <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-5 sm:px-6">
+              <a
+                href="#top"
+                onClick={() => setMenuOpen(false)}
+                className="flex min-h-11 items-center gap-2.5 text-ink"
+              >
+                <ODLogo className="size-8 shrink-0" />
+                <span className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.2em] whitespace-nowrap text-ink sm:text-[0.7rem]">
+                  {site.name}
+                </span>
+              </a>
+
+              <motion.button
+                type="button"
+                aria-label="Close navigation menu"
+                onClick={() => setMenuOpen(false)}
+                whileTap={reduceMotion ? undefined : { transform: "scale(0.95)" }}
+                className="inline-flex size-9 items-center justify-center border border-line bg-surface text-ink transition-colors hover:bg-ink hover:text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="size-4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
                 >
-                  <span>{link.label}</span>
-                  <span aria-hidden="true" className="text-muted/60">
-                    ↗
-                  </span>
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </motion.button>
+            </div>
+
+            {/* Full-Viewport Navigation Links */}
+            <nav
+              aria-label="Mobile"
+              className="flex flex-1 flex-col justify-between overflow-y-auto px-5 py-8 sm:px-6"
+            >
+              <ul className="flex flex-col divide-y divide-line border-t border-b border-line">
+                {site.navLinks.map((link, idx) => (
+                  <motion.li
+                    key={link.href}
+                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.35,
+                      delay: idx * 0.04,
+                      ease: FAST_OUT_EASE,
+                    }}
+                  >
+                    <a
+                      href={link.href}
+                      onClick={() => setMenuOpen(false)}
+                      className="flex min-h-14 items-center justify-between font-mono text-sm uppercase tracking-[0.2em] text-ink/85 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                    >
+                      <span>{link.label}</span>
+                      <span aria-hidden="true" className="text-muted">
+                        ↗
+                      </span>
+                    </a>
+                  </motion.li>
+                ))}
+              </ul>
+
+              <div className="pt-8">
+                <a
+                  href={site.ctas.bookCall.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 bg-ink px-5 text-xs font-medium text-canvas transition-colors hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                >
+                  <span>{site.ctas.bookCall.label}</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      ) : null}
+              </div>
+            </nav>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </header>
   );
 }

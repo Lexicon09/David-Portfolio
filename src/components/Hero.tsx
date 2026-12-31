@@ -31,7 +31,7 @@ function HeroVisual() {
   return (
     <div
       className={`relative z-35 w-full border transition-colors duration-500 ${
-        hasMorphed ? "border-line bg-surface" : "border-transparent bg-transparent"
+        copyVisible ? "border-line bg-surface" : "border-transparent bg-transparent"
       }`}
     >
       <div className="relative aspect-[10/11] w-full">
