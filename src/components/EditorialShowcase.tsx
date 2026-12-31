@@ -15,7 +15,6 @@ export function EditorialShowcase() {
 
   const [current, setCurrent] = useState(0);
   const [direction, setDirection] = useState(1);
-  const [isPaused, setIsPaused] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
   const [isFocusedWithin, setIsFocusedWithin] = useState(false);
   const [announcement, setAnnouncement] = useState("");
@@ -49,9 +48,9 @@ export function EditorialShowcase() {
     goTo(current + 1, 1);
   }, [current, goTo]);
 
-  // Slow auto-advance that pauses on hover, focus, manual pause, or reduced motion
+  // Slow auto-advance that pauses on hover, focus, or reduced motion
   useEffect(() => {
-    if (isPaused || isHovering || isFocusedWithin || reduceMotion || total <= 1) {
+    if (isHovering || isFocusedWithin || reduceMotion || total <= 1) {
       return;
     }
 
@@ -61,7 +60,7 @@ export function EditorialShowcase() {
     }, AUTO_ADVANCE_MS);
 
     return () => window.clearInterval(timer);
-  }, [isPaused, isHovering, isFocusedWithin, reduceMotion, total, current]);
+  }, [isHovering, isFocusedWithin, reduceMotion, total, current]);
 
   // Keyboard Left/Right navigation when section is in view and no input is focused
   useEffect(() => {
@@ -114,8 +113,6 @@ export function EditorialShowcase() {
 
   const activeSlide = slides[current];
   if (!activeSlide) return null;
-
-  const progressScale = (current + 1) / total;
 
   return (
     <section
@@ -189,87 +186,48 @@ export function EditorialShowcase() {
             </AnimatePresence>
           </div>
 
-          {/* Minimal Navigation Bar */}
-          <div className="mt-5">
-            {/* Thin animated progress bar */}
-            <div
-              className="h-[2px] w-full overflow-hidden bg-white/15"
-              aria-hidden="true"
+          {/* Carousel Controls Bar */}
+          <div className="flex items-center justify-between gap-4 border border-t-0 border-line bg-surface/70 px-4 py-3 sm:px-6">
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label="Previous slide"
+              className="inline-flex size-9 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-none border-0 bg-canvas text-ink transition-[background-color,color,transform] duration-150 active:scale-95 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-ink [@media(hover:hover)_and_(pointer:fine)]:hover:text-canvas"
             >
-              <motion.span
-                className="block h-full w-full origin-left bg-white"
-                initial={false}
-                animate={{ scaleX: progressScale }}
-                transition={{
-                  duration: reduceMotion ? 0 : 0.5,
-                  ease: FAST_OUT_EASE,
-                }}
-              />
+              <span aria-hidden="true">←</span>
+            </button>
+
+            <div
+              className="flex flex-wrap items-center justify-center gap-1.5"
+              role="tablist"
+              aria-label="Choose a slide"
+            >
+              {slides.map((slide, idx) => {
+                const active = idx === current;
+                return (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    aria-label={`Go to slide ${idx + 1}`}
+                    onClick={() => goTo(idx)}
+                    className={`size-2.5 transition-colors ${
+                      active ? "bg-ink" : "bg-line-strong hover:bg-muted"
+                    }`}
+                  />
+                );
+              })}
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-              {/* Left: Counter + clickable index numbers */}
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-xs tracking-[0.16em] text-ink">
-                  {activeSlide.label}
-                </span>
-
-                <nav
-                  aria-label="Choose a slide"
-                  className="flex items-center gap-0.5"
-                >
-                  {slides.map((slide, idx) => {
-                    const isActive = idx === current;
-                    return (
-                      <button
-                        key={slide.id}
-                        type="button"
-                        onClick={() => goTo(idx)}
-                        aria-label={`Go to slide ${idx + 1}`}
-                        aria-current={isActive ? "true" : undefined}
-                        className={`inline-flex min-h-11 min-w-10 touch-manipulation items-center justify-center font-mono text-xs tracking-[0.12em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-w-11 ${
-                          isActive
-                            ? "border-b-2 border-white text-white"
-                            : "text-white/45 hover:text-white/85"
-                        }`}
-                      >
-                        {String(idx + 1).padStart(2, "0")}
-                      </button>
-                    );
-                  })}
-                </nav>
-              </div>
-
-              {/* Right: Pause/Play + Previous / Next */}
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIsPaused((p) => !p)}
-                  aria-label={isPaused ? "Play slideshow" : "Pause slideshow"}
-                  className="inline-flex h-11 touch-manipulation items-center justify-center border border-line px-3 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-white/75 transition-colors hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  {isPaused ? "Play" : "Pause"}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={goPrev}
-                  aria-label="Previous slide"
-                  className="inline-flex size-11 touch-manipulation items-center justify-center border border-line font-mono text-base text-white transition-colors hover:border-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  &larr;
-                </button>
-
-                <button
-                  type="button"
-                  onClick={goNext}
-                  aria-label="Next slide"
-                  className="inline-flex size-11 touch-manipulation items-center justify-center border border-line font-mono text-base text-white transition-colors hover:border-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  &rarr;
-                </button>
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label="Next slide"
+              className="inline-flex size-9 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-none border-0 bg-canvas text-ink transition-[background-color,color,transform] duration-150 active:scale-95 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-ink [@media(hover:hover)_and_(pointer:fine)]:hover:text-canvas"
+            >
+              <span aria-hidden="true">→</span>
+            </button>
           </div>
 
           <p className="sr-only" role="status" aria-live="polite">
