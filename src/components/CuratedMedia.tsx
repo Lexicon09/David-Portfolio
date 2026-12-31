@@ -41,7 +41,12 @@ export function CuratedMedia() {
         </ScrollReveal>
 
         {/* Active Video Slide */}
-        <ScrollReveal delay={0.08}>
+        <motion.div
+          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, delay: 0.08, ease: FAST_OUT_EASE }}
+        >
           <article className="overflow-hidden rounded-none border border-line bg-canvas">
           <div className="grid lg:grid-cols-[1.45fr_1fr]">
             <div className="relative aspect-video w-full overflow-hidden border-b border-line bg-ink lg:border-r lg:border-b-0">
@@ -130,15 +135,14 @@ export function CuratedMedia() {
 
           {/* Carousel Controls Bar */}
           <div className="flex items-center justify-between gap-4 border-t border-line bg-surface/70 px-4 py-3 sm:px-6">
-            <motion.button
+            <button
               type="button"
               onClick={() => goTo(current - 1)}
               aria-label="Previous episode"
-              whileTap={reduceMotion ? undefined : { transform: "scale(0.95)" }}
-              className="inline-flex size-9 items-center justify-center rounded-none border-0 bg-canvas text-ink transition-colors hover:bg-ink hover:text-canvas"
+              className="inline-flex size-9 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-none border-0 bg-canvas text-ink transition-[background-color,color,transform] duration-150 active:scale-95 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-ink [@media(hover:hover)_and_(pointer:fine)]:hover:text-canvas"
             >
               <span aria-hidden="true">←</span>
-            </motion.button>
+            </button>
 
             <div
               className="flex flex-wrap items-center justify-center gap-1.5"
@@ -163,18 +167,17 @@ export function CuratedMedia() {
               })}
             </div>
 
-            <motion.button
+            <button
               type="button"
               onClick={() => goTo(current + 1)}
               aria-label="Next episode"
-              whileTap={reduceMotion ? undefined : { transform: "scale(0.95)" }}
-              className="inline-flex size-9 items-center justify-center rounded-none border-0 bg-canvas text-ink transition-colors hover:bg-ink hover:text-canvas"
+              className="inline-flex size-9 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-none border-0 bg-canvas text-ink transition-[background-color,color,transform] duration-150 active:scale-95 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-ink [@media(hover:hover)_and_(pointer:fine)]:hover:text-canvas"
             >
               <span aria-hidden="true">→</span>
-            </motion.button>
+            </button>
           </div>
         </article>
-        </ScrollReveal>
+        </motion.div>
       </div>
     </section>
   );

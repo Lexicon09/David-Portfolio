@@ -149,10 +149,9 @@ function HeroActionLink({
   const arrowClass = arrowDown ? "inline-block rotate-[135deg]" : undefined;
 
   return (
-    <motion.a
+    <a
       href={href}
-      whileTap={reduceMotion ? undefined : { transform: "scale(0.97)" }}
-      className={`group relative inline-flex h-10 items-center justify-center overflow-hidden rounded-none px-5 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+      className={`group relative inline-flex h-10 items-center justify-center overflow-hidden rounded-none px-5 text-xs font-medium transition-transform duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
         isPrimary ? "text-canvas" : "text-ink hover:text-canvas"
       } ${visible ? "pointer-events-auto" : "pointer-events-none"}`}
     >
@@ -207,7 +206,7 @@ function HeroActionLink({
           <span className={arrowClass}>{arrow}</span>
         </span>
       </motion.span>
-    </motion.a>
+    </a>
   );
 }
 

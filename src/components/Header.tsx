@@ -120,8 +120,7 @@ export function Header() {
         <div className="col-start-3 flex items-center justify-end gap-2 sm:gap-2.5">
           <motion.a
             href={site.ctas.bookCall.href}
-            whileTap={reduceMotion ? undefined : { transform: "scale(0.97)" }}
-            className={`group relative inline-flex h-9 shrink-0 items-center justify-center overflow-hidden rounded-none border-0 px-3 text-[0.7rem] font-medium whitespace-nowrap text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:px-5 sm:text-xs ${
+            className={`group relative inline-flex h-9 shrink-0 items-center justify-center overflow-hidden rounded-none border-0 px-3 text-[0.7rem] font-medium whitespace-nowrap text-canvas transition-transform duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:px-5 sm:text-xs ${
               buttonsVisible ? "pointer-events-auto" : "pointer-events-none"
             }`}
           >

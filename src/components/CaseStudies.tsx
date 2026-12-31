@@ -175,7 +175,7 @@ export function CaseStudies() {
             {categories.map((cat, index) => {
               const selected = cat.id === activeId;
               return (
-                <motion.button
+                <button
                   key={cat.id}
                   ref={(el) => {
                     tabRefs.current[index] = el;
@@ -187,8 +187,7 @@ export function CaseStudies() {
                   tabIndex={selected ? 0 : -1}
                   onClick={() => selectCategory(cat.id)}
                   onKeyDown={(e) => handleTabKeyDown(e, index)}
-                  whileTap={reduceMotion ? undefined : { transform: "scale(0.97)" }}
-                  className={`relative h-9 shrink-0 overflow-hidden rounded-none border-0 bg-surface px-4 font-mono text-[0.65rem] uppercase tracking-[0.16em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:text-[0.7rem] ${
+                  className={`relative h-9 shrink-0 cursor-pointer overflow-hidden rounded-none border-0 bg-surface px-4 font-mono text-[0.65rem] uppercase tracking-[0.16em] transition-[color,transform] duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:text-[0.7rem] ${
                     selected
                       ? "text-canvas"
                       : "text-muted hover:text-ink"
@@ -208,7 +207,7 @@ export function CaseStudies() {
                       ({cat.items.length})
                     </span>
                   </span>
-                </motion.button>
+                </button>
               );
             })}
           </div>

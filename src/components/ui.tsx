@@ -159,11 +159,10 @@ export function ButtonLink({
   const arrowClass = arrow === "down" ? "inline-block rotate-[135deg]" : undefined;
 
   return (
-    <motion.a
+    <a
       ref={ref}
       href={href}
-      whileTap={reduceMotion ? undefined : { transform: "scale(0.97)" }}
-      className={`group relative inline-flex h-10 items-center justify-center overflow-hidden rounded-none px-5 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+      className={`group relative inline-flex h-10 items-center justify-center overflow-hidden rounded-none px-5 text-xs font-medium transition-transform duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
         isPrimary ? "text-canvas" : "text-ink hover:text-canvas"
       } ${className}`}
     >
@@ -217,7 +216,7 @@ export function ButtonLink({
           <span className={arrowClass}>{glyph}</span>
         </span>
       </motion.span>
-    </motion.a>
+    </a>
   );
 }
 
@@ -238,14 +237,13 @@ export function RevealButton({
   const arrowClass = arrow === "down" ? "inline-block rotate-[135deg]" : undefined;
 
   return (
-    <motion.button
+    <button
       ref={ref}
       type={type}
       onClick={onClick}
       disabled={disabled}
       aria-label={ariaLabel}
-      whileTap={reduceMotion ? undefined : { transform: "scale(0.97)" }}
-      className={`group relative inline-flex h-10 items-center justify-center overflow-hidden rounded-none border-0 px-5 text-xs font-medium text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${className}`}
+      className={`group relative inline-flex h-10 cursor-pointer items-center justify-center overflow-hidden rounded-none border-0 px-5 text-xs font-medium text-canvas transition-transform duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${className}`}
     >
       <motion.span
         aria-hidden="true"
@@ -293,6 +291,6 @@ export function RevealButton({
           <span className={arrowClass}>{glyph}</span>
         </span>
       </motion.span>
-    </motion.button>
+    </button>
   );
 }
