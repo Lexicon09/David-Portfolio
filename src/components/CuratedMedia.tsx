@@ -128,50 +128,11 @@ export function CuratedMedia() {
             >
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted tabular-nums">
-                  {item.week} · Episode {item.number}
+                  Episode {item.number}
                 </p>
                 <h3 className="mt-3 font-sans text-xl leading-snug font-semibold text-ink sm:text-2xl">
                   {item.title}
                 </h3>
-              </div>
-
-              {/* Episode thumbnail strip */}
-              <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-3">
-                {items.map((ep, idx) => {
-                  const active = idx === current;
-                  return (
-                    <button
-                      key={ep.id}
-                      type="button"
-                      onClick={() => goTo(idx)}
-                      aria-label={`Select ${ep.week} Episode ${ep.number}`}
-                      aria-current={active ? "true" : undefined}
-                      className={`group relative flex items-center gap-2 border p-1.5 text-left transition-colors ${
-                        active
-                          ? "border-ink bg-surface text-ink"
-                          : "border-line bg-canvas text-muted hover:border-line-strong hover:text-ink"
-                      }`}
-                    >
-                      {ep.thumbnailSrc ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={ep.thumbnailSrc}
-                          alt=""
-                          loading="lazy"
-                          className="h-10 w-7 shrink-0 object-cover"
-                        />
-                      ) : null}
-                      <div className="min-w-0">
-                        <p className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.12em] tabular-nums">
-                          Ep {ep.number}
-                        </p>
-                        <p className="truncate font-mono text-[0.6rem] text-muted tabular-nums">
-                          {ep.duration}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
               </div>
             </motion.div>
           </div>
