@@ -4,20 +4,37 @@ import { useState, type FormEvent } from "react";
 import { RevealButton, ScrollReveal, SectionHeading } from "@/components/ui";
 import { site } from "@/content/site";
 
+type FocusOption =
+  | "Scaling Revenue"
+  | "Raising Capital"
+  | "Advisory"
+  | "Other";
+
 type FormValues = {
   name: string;
   companyName: string;
   email: string;
+  focus: FocusOption;
   message: string;
   website: string; // honeypot
 };
 
-type FormErrors = Partial<Record<"name" | "companyName" | "email" | "message", string>>;
+type FormErrors = Partial<
+  Record<"name" | "companyName" | "email" | "message", string>
+>;
+
+const FOCUS_OPTIONS: FocusOption[] = [
+  "Scaling Revenue",
+  "Raising Capital",
+  "Advisory",
+  "Other",
+];
 
 const initialValues: FormValues = {
   name: "",
   companyName: "",
   email: "",
+  focus: "Scaling Revenue",
   message: "",
   website: "",
 };
@@ -32,7 +49,9 @@ export function InquiryForm() {
   function validate(v: FormValues): FormErrors {
     const next: FormErrors = {};
     if (!v.name.trim()) next.name = "Please enter your name.";
-    if (!v.companyName.trim()) next.companyName = "Please enter your company name.";
+    if (!v.companyName.trim()) {
+      next.companyName = "Please enter your company name.";
+    }
     if (!v.email.trim()) {
       next.email = "Please enter your email.";
     } else if (!emailPattern.test(v.email.trim())) {
@@ -74,15 +93,21 @@ export function InquiryForm() {
               Share what you&apos;re building or raising, and {site.name} will
               follow up directly.
             </p>
-            <a
-              href={`mailto:${site.contactEmail}`}
-              className="mt-8 inline-flex min-h-11 items-center gap-2 border-b border-line-strong font-mono text-xs tracking-[0.06em] text-ink transition-colors hover:border-ink"
-            >
-              {site.contactEmail}
-            </a>
+            <div className="mt-8">
+              <a
+                href={site.ctas.bookCall.href}
+                className="inline-flex min-h-11 items-center gap-2 border border-line-strong bg-surface px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              >
+                <span>Book a call</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </ScrollReveal>
 
-          <ScrollReveal delay={0.1} className="rounded-none border border-line bg-surface/50 p-6 sm:p-8">
+          <ScrollReveal
+            delay={0.1}
+            className="rounded-none border border-line bg-surface/50 p-6 sm:p-8"
+          >
             {submitted ? (
               <div className="space-y-4 py-4">
                 <p className="font-sans text-xl font-semibold text-ink">
@@ -127,10 +152,7 @@ export function InquiryForm() {
 
                 <div className="grid gap-7 sm:grid-cols-2 sm:gap-8">
                   <div>
-                    <label
-                      htmlFor="inquiry-name"
-                      className={labelClass}
-                    >
+                    <label htmlFor="inquiry-name" className={labelClass}>
                       Name
                     </label>
                     <input
@@ -152,10 +174,7 @@ export function InquiryForm() {
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="inquiry-company"
-                      className={labelClass}
-                    >
+                    <label htmlFor="inquiry-company" className={labelClass}>
                       Company Name
                     </label>
                     <input
@@ -182,36 +201,68 @@ export function InquiryForm() {
                   </div>
                 </div>
 
-                <div>
-                  <label
-                    htmlFor="inquiry-email"
-                    className={labelClass}
-                  >
-                    Email
-                  </label>
-                  <input
-                    id="inquiry-email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    placeholder="you@company.com"
-                    value={values.email}
-                    onChange={(e) =>
-                      setValues((prev) => ({ ...prev, email: e.target.value }))
-                    }
-                    aria-invalid={Boolean(errors.email)}
-                    className={inputClass}
-                  />
-                  {errors.email ? (
-                    <p className="mt-1 text-xs text-red-400">{errors.email}</p>
-                  ) : null}
+                <div className="grid gap-7 sm:grid-cols-2 sm:gap-8">
+                  <div>
+                    <label htmlFor="inquiry-email" className={labelClass}>
+                      Email
+                    </label>
+                    <input
+                      id="inquiry-email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      placeholder="you@company.com"
+                      value={values.email}
+                      onChange={(e) =>
+                        setValues((prev) => ({ ...prev, email: e.target.value }))
+                      }
+                      aria-invalid={Boolean(errors.email)}
+                      className={inputClass}
+                    />
+                    {errors.email ? (
+                      <p className="mt-1 text-xs text-red-400">{errors.email}</p>
+                    ) : null}
+                  </div>
+
+                  <div>
+                    <label htmlFor="inquiry-focus" className={labelClass}>
+                      What are you focused on?
+                    </label>
+                    <div className="relative">
+                      <select
+                        id="inquiry-focus"
+                        name="focus"
+                        value={values.focus}
+                        onChange={(e) =>
+                          setValues((prev) => ({
+                            ...prev,
+                            focus: e.target.value as FocusOption,
+                          }))
+                        }
+                        className={`${inputClass} appearance-none pr-10`}
+                      >
+                        {FOCUS_OPTIONS.map((option) => (
+                          <option
+                            key={option}
+                            value={option}
+                            className="bg-surface text-ink"
+                          >
+                            {option}
+                          </option>
+                        ))}
+                      </select>
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center font-mono text-xs text-muted"
+                      >
+                        ▾
+                      </span>
+                    </div>
+                  </div>
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="inquiry-message"
-                    className={labelClass}
-                  >
+                  <label htmlFor="inquiry-message" className={labelClass}>
                     Message
                   </label>
                   <textarea
@@ -221,7 +272,10 @@ export function InquiryForm() {
                     placeholder="What are you working on, and how can we help?"
                     value={values.message}
                     onChange={(e) =>
-                      setValues((prev) => ({ ...prev, message: e.target.value }))
+                      setValues((prev) => ({
+                        ...prev,
+                        message: e.target.value,
+                      }))
                     }
                     aria-invalid={Boolean(errors.message)}
                     className={`${inputClass} resize-y`}
@@ -234,7 +288,7 @@ export function InquiryForm() {
                 </div>
 
                 <RevealButton type="submit" className="w-full sm:w-auto">
-                  Send Inquiry
+                  Send message
                 </RevealButton>
               </form>
             )}

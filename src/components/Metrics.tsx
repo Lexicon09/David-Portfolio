@@ -117,7 +117,7 @@ export function Metrics() {
       aria-label="Track record metrics"
       className="border-b border-line bg-canvas"
     >
-      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 sm:py-16">
+      <div className="mx-auto max-w-6xl px-5 py-9 sm:px-6 sm:py-11">
         <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
           {proof.metrics.map((m, idx) => (
             <motion.div

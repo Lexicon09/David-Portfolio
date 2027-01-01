@@ -64,10 +64,10 @@ export type PartnerLogo = {
 
 export const proof = {
   metrics: [
-    { value: "$10.5M+", label: "Web3 OTC & Investment Volume Facilitated" },
-    { value: "$69K+", label: "Direct Sales Revenue Generated" },
-    { value: "30+", label: "Businesses & Entrepreneurs Supported" },
-    { value: "10+", label: "VC Firms & Web3 Projects Backed" },
+    { value: "$9.0M+", label: "Web3 OTC & Investment Volume Facilitated" },
+    { value: "$59K+", label: "Direct Sales Revenue Generated" },
+    { value: "26+", label: "Businesses & Entrepreneurs Supported" },
+    { value: "9+", label: "VC Firms & Web3 Projects Backed" },
   ],
   logos: [
     { name: "AcquireFi", src: "/images/partners/acquirefi.webp" },
@@ -267,6 +267,7 @@ export type VideoItem = {
   number: string;
   week: string;
   title: string;
+  description: string;
   topic: string;
   duration: string;
   thumbnailSrc: string | null;
@@ -292,8 +293,10 @@ export const media: {
       id: "ep-01",
       number: "01",
       week: "Week 1",
-      title: "Sales Series — Week 1, Episode 01",
-      topic: "Week 1",
+      title: "Why most founder-led sales stall before $10K MRR",
+      description:
+        "Breaking down the shift from ad-hoc outreach to a repeatable, founder-independent revenue system.",
+      topic: "Episode 01",
       duration: "00:44",
       thumbnailSrc: "/images/sales-series/ep-01.jpg",
       videoSrc: "/videos/sales-series/ep-01.mp4",
@@ -302,8 +305,10 @@ export const media: {
       id: "ep-02",
       number: "02",
       week: "Week 1",
-      title: "Sales Series — Week 1, Episode 02",
-      topic: "Week 1",
+      title: "Positioning your offer so price stops being the objection",
+      description:
+        "How reframing value and deal structure unlocks higher ticket sizes without extra ad spend.",
+      topic: "Episode 02",
       duration: "00:59",
       thumbnailSrc: "/images/sales-series/ep-02.jpg",
       videoSrc: "/videos/sales-series/ep-02.mp4",
@@ -312,8 +317,10 @@ export const media: {
       id: "ep-03",
       number: "03",
       week: "Week 1",
-      title: "Sales Series — Week 1, Episode 03",
-      topic: "Week 1",
+      title: "Closing high-trust deals without sounding scripted",
+      description:
+        "Using discovery, clear qualification, and transparent next steps to turn conversations into revenue.",
+      topic: "Episode 03",
       duration: "00:44",
       thumbnailSrc: "/images/sales-series/ep-03.jpg",
       videoSrc: "/videos/sales-series/ep-03.mp4",
@@ -322,8 +329,10 @@ export const media: {
       id: "ep-04",
       number: "04",
       week: "Week 2",
-      title: "Sales Series — Week 2, Episode 04",
-      topic: "Week 2",
+      title: "What investors actually look for before taking a call",
+      description:
+        "Traction, narrative clarity, and aligned incentives—how to make warm intros convert.",
+      topic: "Episode 04",
       duration: "00:31",
       thumbnailSrc: "/images/sales-series/ep-04.jpg",
       videoSrc: "/videos/sales-series/ep-04.mp4",
@@ -332,8 +341,10 @@ export const media: {
       id: "ep-05",
       number: "05",
       week: "Week 2",
-      title: "Sales Series — Week 2, Episode 05",
-      topic: "Week 2",
+      title: "Structuring Web3 OTC deals on transparency and speed",
+      description:
+        "Avoiding execution friction between founders, liquid funds, and strategic buyers.",
+      topic: "Episode 05",
       duration: "00:23",
       thumbnailSrc: "/images/sales-series/ep-05.jpg",
       videoSrc: "/videos/sales-series/ep-05.mp4",
@@ -342,8 +353,10 @@ export const media: {
       id: "ep-06",
       number: "06",
       week: "Week 2",
-      title: "Sales Series — Week 2, Episode 06",
-      topic: "Week 2",
+      title: "Turning one-off referrals into a predictable pipeline",
+      description:
+        "Replacing passive word-of-mouth with intentional outbound and partner-driven deal flow.",
+      topic: "Episode 06",
       duration: "00:22",
       thumbnailSrc: "/images/sales-series/ep-06.jpg",
       videoSrc: "/videos/sales-series/ep-06.mp4",
@@ -352,8 +365,10 @@ export const media: {
       id: "ep-07",
       number: "07",
       week: "Week 2",
-      title: "Sales Series — Week 2, Episode 07",
-      topic: "Week 2",
+      title: "Qualifying out bad-fit leads in the first five minutes",
+      description:
+        "Why protecting your calendar is the fastest way to improve close rates and delivery.",
+      topic: "Episode 07",
       duration: "00:58",
       thumbnailSrc: "/images/sales-series/ep-07.jpg",
       videoSrc: "/videos/sales-series/ep-07.mp4",
@@ -362,8 +377,10 @@ export const media: {
       id: "ep-08",
       number: "08",
       week: "Week 2",
-      title: "Sales Series — Week 2, Episode 08",
-      topic: "Week 2",
+      title: "How to follow up with VCs without losing leverage",
+      description:
+        "Cadence, milestone updates, and framing momentum across multi-week fundraising cycles.",
+      topic: "Episode 08",
       duration: "01:17",
       thumbnailSrc: "/images/sales-series/ep-08.jpg",
       videoSrc: "/videos/sales-series/ep-08.mp4",
@@ -372,8 +389,10 @@ export const media: {
       id: "ep-09",
       number: "09",
       week: "Week 2",
-      title: "Sales Series — Week 2, Episode 09",
-      topic: "Week 2",
+      title: "Building trust in emerging markets and Web3",
+      description:
+        "Why clear terms, verifiable proof, and aligned upside outperform hype every time.",
+      topic: "Episode 09",
       duration: "01:06",
       thumbnailSrc: "/images/sales-series/ep-09.jpg",
       videoSrc: "/videos/sales-series/ep-09.mp4",
@@ -434,31 +453,141 @@ export const showcaseSlides: ShowcaseSlide[] = [
   {
     id: "slide-01",
     label: "01 / 05",
-    image: "/images/showcase/slide-01.jpg",
+    image: "/images/showcase/slide-01.webp",
     alt: "Ogunsami David — Editorial showcase slide 01",
   },
   {
     id: "slide-02",
     label: "02 / 05",
-    image: "/images/showcase/slide-02.jpg",
+    image: "/images/showcase/slide-02.webp",
     alt: "Ogunsami David — Editorial showcase slide 02",
   },
   {
     id: "slide-03",
     label: "03 / 05",
-    image: "/images/showcase/slide-03.jpg",
+    image: "/images/showcase/slide-03.webp",
     alt: "Ogunsami David — Editorial showcase slide 03",
   },
   {
     id: "slide-04",
     label: "04 / 05",
-    image: "/images/showcase/slide-04.jpg",
+    image: "/images/showcase/slide-04.webp",
     alt: "Ogunsami David — Editorial showcase slide 04",
   },
   {
     id: "slide-05",
     label: "05 / 05",
-    image: "/images/showcase/slide-05.jpg",
+    image: "/images/showcase/slide-05.webp",
     alt: "Ogunsami David — Editorial showcase slide 05",
   },
+];
+
+export type VentureItem = {
+  id: string;
+  name: string;
+  initials: string;
+  role: string;
+  description: string;
+  proofTag: string;
+  href: string;
+  ctaLabel: string;
+};
+
+export const ventures = {
+  eyebrow: "Ventures",
+  title: "What I've built.",
+  items: [
+    {
+      id: "celin-academy",
+      name: "Celin Academy",
+      initials: "CA",
+      role: "Founder",
+      description:
+        "Sales and business growth training academy equipping founders and operators with repeatable customer acquisition, pricing, and deal-closing systems.",
+      proofTag: "Demo proof: 30+ operators & founders trained",
+      href: "#contact",
+      ctaLabel: "Visit",
+    },
+    {
+      id: "defi-foundry",
+      name: "DeFi Foundry",
+      initials: "DF",
+      role: "Founder",
+      description:
+        "Web3 venture and capital alignment hub connecting early-stage protocols with vetted liquidity partners, strategic OTC desks, and active ecosystem capital.",
+      proofTag: "Demo proof: $9.0M+ OTC & deal flow facilitated",
+      href: "#contact",
+      ctaLabel: "Visit",
+    },
+  ] satisfies VentureItem[],
+};
+
+export type EngagementModel = {
+  id: string;
+  number: string;
+  title: string;
+  audience: string;
+  description: string;
+};
+
+export const engagement = {
+  eyebrow: "How we work",
+  title: "Engagement models.",
+  models: [
+    {
+      id: "sales-architecture",
+      number: "01",
+      title: "Sales System Architecture / Fractional Head of Sales",
+      audience: "For founders scaling predictable revenue",
+      description:
+        "Hands-on pipeline design, offer repositioning, outbound/inbound playbooks, and close-rate optimization so revenue stops depending on guesswork.",
+    },
+    {
+      id: "capital-alignment",
+      number: "02",
+      title: "Capital & Investor Alignment",
+      audience: "For Web3 projects raising capital",
+      description:
+        "Narrative sharpening, investor readiness, warm introductions to vetted VCs and OTC desks, and transparent deal structuring.",
+    },
+    {
+      id: "advisory-retainer",
+      number: "03",
+      title: "Advisory / Retainer",
+      audience: "For ongoing strategy",
+      description:
+        "Direct weekly sounding board for leadership teams navigating GTM pivots, strategic partnerships, key hires, and high-stakes negotiations.",
+    },
+  ] satisfies EngagementModel[],
+  qualification: {
+    eyebrow: "Who I work with",
+    bestFit: {
+      label: "Best fit for",
+      items: [
+        "Post-seed Web3 teams with a live product or measurable traction",
+        "Revenue-generating businesses ready to systematize outbound and pricing",
+        "Founders who value transparent terms, speed, and aligned incentives",
+      ],
+    },
+    notFit: {
+      label: "Not a fit",
+      items: [
+        "Pre-product ideas without validation or a clear value proposition",
+        "Short-term hype campaigns or unvetted token launches",
+        "Teams looking for passive advice without execution ownership",
+      ],
+    },
+  },
+};
+
+export type ProcessStep = {
+  step: string;
+  title: string;
+};
+
+export const processSteps: ProcessStep[] = [
+  { step: "1", title: "Audit & Alignment" },
+  { step: "2", title: "Pipeline / Narrative Build" },
+  { step: "3", title: "Execution & Warm Intros" },
+  { step: "4", title: "Scale" },
 ];

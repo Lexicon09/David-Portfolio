@@ -2,7 +2,8 @@ import { About } from "@/components/About";
 import { CaseStudies } from "@/components/CaseStudies";
 import { ChoreographyProvider } from "@/components/ChoreographyContext";
 import { CuratedMedia } from "@/components/CuratedMedia";
-import { EditorialShowcase } from "@/components/EditorialShowcase";
+// import { EditorialShowcase } from "@/components/EditorialShowcase";
+import { Engagement } from "@/components/Engagement";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { InquiryForm } from "@/components/InquiryForm";
@@ -11,6 +12,7 @@ import { ODLogo } from "@/components/ODLogo";
 import { ProofBar } from "@/components/ProofBar";
 import { Reviews } from "@/components/Reviews";
 import { SplashScreen } from "@/components/SplashScreen";
+import { Ventures } from "@/components/Ventures";
 import { site } from "@/content/site";
 
 function SocialIcon({ id }: { id: (typeof site.socials)[number]["id"] }) {
@@ -59,12 +61,14 @@ export default function Home() {
       <main>
         <Hero />
         <ProofBar />
-        <About />
         <Metrics />
+        <About />
         <CaseStudies />
-        <CuratedMedia />
+        <Engagement />
+        <Ventures />
         <Reviews />
-        <EditorialShowcase />
+        <CuratedMedia />
+        {/* <EditorialShowcase /> */}
         <InquiryForm />
       </main>
       <footer className="bg-canvas">

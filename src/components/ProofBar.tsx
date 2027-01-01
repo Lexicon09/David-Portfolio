@@ -35,19 +35,19 @@ export function ProofBar() {
               <ul
                 key={dup}
                 aria-hidden={dup === 1}
-                className="flex shrink-0 items-center gap-10 pr-10 sm:gap-14 sm:pr-14"
+                className="flex shrink-0 items-center gap-12 pr-12 sm:gap-16 sm:pr-16"
               >
                 {halfTrack.map((partner, idx) => (
                   <li
                     key={`${dup}-${partner.name}-${idx}`}
-                    className="flex shrink-0 items-center gap-2.5 select-none"
+                    className="flex shrink-0 items-center gap-3 select-none"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={partner.src}
                       alt={dup === 0 ? partner.name : ""}
                       loading="eager"
-                      className="h-5 w-5 shrink-0 object-contain sm:h-6 sm:w-6"
+                      className="h-6 w-6 shrink-0 object-contain sm:h-7 sm:w-7"
                     />
                     <span className="font-mono text-xs font-normal uppercase tracking-[0.16em] whitespace-nowrap text-ink/75">
                       {partner.name}
